@@ -242,3 +242,7 @@ No proprietary firmware images are distributed
 with this report.
 
 Copyright (c) 2026 Cristiano IZ0IEN.
+
+## Reproduction
+
+[Static reproduction methodology](001-reproduction.md)
