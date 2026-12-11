@@ -1,0 +1,26 @@
+# Deny by default
+*
+
+# Allow directories
+!*/
+
+# Documentation
+!*.md
+!LICENSE
+!.gitignore
+
+# Documentation images
+!*.png
+!*.jpg
+!*.jpeg
+!*.svg
+
+# Always exclude sensitive directories
+.git/
+firmware/
+firmware_original/
+firmware_decoded/
+backups/
+build/
+work/
+__pycache__/
