@@ -42,8 +42,12 @@ licenses are acknowledged and retained.
 
 ## Technical findings
 
-Technical findings will be published with reproducible
+Technical findings are published with reproducible
 evidence and explicit validation limitations.
+
+| ID | Finding | Validation |
+|---|---|---|
+| 001 | [Latent Homebrew Catalog Index Truncation](docs/findings/001-homebrew-catalog-index-truncation.md) | Statically verified |
 
 ## Disclaimer
 
