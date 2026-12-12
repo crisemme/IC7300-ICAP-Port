@@ -24,6 +24,26 @@ applicable terms for individual components.
 This project adapts the IC-705 ICAP application
 ecosystem to the IC-7300 platform.
 
+## SKIM CW Decoder
+
+- Author: Pablo Torres (EA5JLJ)
+- Repository: https://github.com/ea5jlj/skim-ic705
+- Reference commit:
+  e30b97bd76c8ac150d632b672700e6f430c4514f
+- License: MIT
+- Copyright (c) 2026 Pablo Torres, EA5JLJ
+
+SKIM is the first application selected to validate the
+ICAP porting infrastructure on the IC-7300.
+
+The original decoder and its upstream contributions
+remain attributed to EA5JLJ. Platform-specific integration
+and adaptation to the IC-7300 are contributions of
+IC7300-ICAP-Port.
+
+The original copyright and license notices will be
+retained in any distributed derivative source code.
+
 ## QEMU
 
 QEMU and applicable modifications retain their

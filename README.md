@@ -4,7 +4,7 @@
 
 Developed by **Cristiano IZ0IEN**.
 
-**Status:** Experimental — work in progress.  
+**Status:** Experimental — operational on physical hardware.  
 **Target firmware:** IC-7300 1.42.  
 **Reference platform:** IC-705 1.41E.
 
@@ -33,7 +33,7 @@ The current approach prioritizes source-level application portability. General b
 
 ## Why SKIM?
 
-SKIM, SQ6EMM's CW decoding application, is the first application selected to validate the porting architecture. It is a useful integration case because it brings together several platform services:
+SKIM, originally developed by [Pablo Torres EA5JLJ](https://github.com/ea5jlj/skim-ic705) for the SQ6EMM ICAP ecosystem, is the first application selected to validate the porting architecture. It is a useful integration case because it brings together several platform services:
 
 - Continuous PCM audio acquisition and digital signal processing.
 - Native display and operating mode integration.
@@ -82,15 +82,49 @@ Finding 001 concerns a pre-existing Homebrew integration defect identified befor
 
 ## Development status
 
-The project is experimental. Documentation of the platform architecture, application integration and regression results will be expanded as the supporting evidence is consolidated.
+### First physical hardware milestone — December 12, 2026
 
-General ICAP application compatibility, the reduction in effort for subsequent ports, and operational safety on physical hardware have not yet been established by the published evidence.
+The MD4 experimental firmware, based on IC-7300 firmware 1.42,
+has been successfully installed using the native Icom SD card
+firmware updater.
+
+It is currently installed and operational on the developer's
+own physical IC-7300 transceiver.
+
+| Function | Validation |
+|---|---|
+| Native SD firmware installation | Hardware verified |
+| Boot and cold restart | Hardware verified |
+| Native user interface | Hardware verified |
+| RX operation | Hardware verified |
+| TX operation | Hardware verified |
+| Spectrum and waterfall | Hardware verified |
+| Native filters and operating modes | Hardware verified |
+| Homebrew application launch | Hardware verified |
+| SKIM real-world CW decoding | Hardware verified |
+| Single-channel SKIM audio stability | 18 minutes without logged overruns |
+| Native firmware rollback | QEMU verified |
+| Physical firmware rollback | Not tested |
+| External recovery procedure | Not tested on hardware |
+| General ICAP application compatibility | Not established |
+| Long-term operational stability | Under evaluation |
+
+The current implementation represents the first successful
+physical hardware demonstration of this porting architecture.
+
+Further development focuses on decoder performance, reusable
+runtime capabilities and additional application portability.
+
+Successful RX and TX operation does not constitute exhaustive
+validation of every operating condition.
+
+See the [physical hardware validation report](docs/validation/001-first-physical-hardware-validation.md).
 
 No production-ready firmware is currently released.
 
 ## Acknowledgements and licensing
 
-This work builds upon the contributions of Jarkko Vääräniemi (jeskko) and Dawid SQ6EMM. Original upstream contributions, copyright notices and applicable licenses are retained.
+This work builds upon the contributions of Jarkko Vääräniemi (jeskko), Dawid SQ6EMM and Pablo Torres (EA5JLJ). Original upstream contributions, copyright notices and applicable licenses are retained.
 
 Original project contributions are licensed under the [MIT License](LICENSE). Third-party components retain their respective licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
