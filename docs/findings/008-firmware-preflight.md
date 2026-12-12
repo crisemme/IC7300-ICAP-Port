@@ -24,7 +24,7 @@ No independent firmware correction; added static controls and region comparison.
 
 ## Validation status
 
-STATIC VERIFIED for exact MD4 controls; QEMU updater negative control is separate.
+STATIC VERIFIED for exact software floating-point baseline controls; QEMU updater negative control is separate.
 
 ## Remaining limitations
 

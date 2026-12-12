@@ -1,6 +1,6 @@
 # Native DECODE and spectrum integration
 
-IC-11 / IC-13 / SK-07–08. SQ6EMM pioneered ICAP native DECODE text, HOLD and audio-scope integration, including marker suppression. Icom supplies the native screen, FFT and decimation. This project implements IC-7300 ownership, hooks and restoration.
+SQ6EMM pioneered ICAP native DECODE text, HOLD and audio-scope integration, including marker suppression. Icom supplies the native screen, FFT and decimation. This project implements IC-7300 ownership, hooks and restoration.
 
 The selected decoder owns the DECODE screen and title. Runtime queues output and drains one CR-framed line per UI pass, respecting HOLD; it does not render from the app task. Queue exhaustion drops/counts lines. Start synchronously clears the inherited RTTY boot banner, then queues optional manifest credit. Exit restores stock screen/title handling.
 

@@ -6,15 +6,14 @@ Frozen runtime `be99496a07555744722bbfa554a2a2fb63ca51f1`, original SQ6EMM `stru
 | --- | --- | --- | --- |
 | Service identity / `ICAP_HAS` | S: `radio_id=0x7300`, sized table | Probe capabilities; two-model ternaries can mislabel 7300 | STATIC VERIFIED initializer, HELLO QEMU |
 | `heap_base`, `heap_size`, `mem_info` | S: 384 KiB allocated heap, bounds/stack report | Fit app plus separate task stack in inherited memory; allocation can fail | STATIC VERIFIED, task fixtures QEMU |
-| `print`, `set_line`, `clear` | P: native borrowed window callbacks | Static text/STOP/restore tested; arbitrary live redraw not established | M1 QEMU; live-redraw limitation recorded |
+| `print`, `set_line`, `clear` | P: native borrowed window callbacks | Static text/STOP/restore tested; arbitrary live redraw not established | native-window QEMU; live-redraw limitation recorded |
 | `sleep_ms`, `yield`, `tick_ms` | S: stock RTX delay and HB milliseconds | App priority below stock tasks; yield does not render UI | STATIC VERIFIED; TICK/WORK QEMU |
 | `should_stop`, `task_id` | S: supervisor stop flag and actual RTX task ID | Poll STOP frequently; release owned resources; forced teardown has I/O gate | RTX/kill_io QEMU |
 | `radio_state` | P: 1.42 state/frequency readers | Native modes mapped to ICAP classes; no general RF parity | STATIC VERIFIED; mode/SKIM QEMU |
-| `clock_now` | P: stock RTC conversion | Wrong physical timestamps observed; avoid reliance on UTC accuracy | HELLO QEMU cannot validate real RTC; owner logs |
 | `f_open`, `f_read`, `f_write`, `f_close`, `remove` | P: stock SD RPC, four descriptors, restricted leaf names | 8.3 names; no arbitrary subpaths; write truncates; root/radio/app prefixes | XFIO and kill_io QEMU; unresolved occasional I/O error |
-| `audio_read`, `audio_rate` | S: stateful 12→8 kHz bridge, rate 8000 | Handle empty reads, overruns and stream resets; no timing equivalence to 705 | Synthetic CW QEMU; physical one-channel decoding |
+| `audio_read`, `audio_rate` | S: stateful 12→8 kHz bridge, rate 8000 | Handle empty reads, overruns and stream resets; no timing equivalence to 705 | Synthetic CW QEMU; physical multichannel decoding; see hardware benchmark |
 | `decode_out` | P: native queued text / HOLD | Decoder context required; queue can drop output; native tuning bar unresolved | decode_ui 9/9 QEMU |
-| `popup` | P: native UI callback | Runs via UI thread, not direct app rendering | STATIC VERIFIED, M1 QEMU |
+| `popup` | P: native UI callback | Runs via UI thread, not direct app rendering | STATIC VERIFIED, native-window QEMU |
 | `mode` / `icap_mode()` | S: validated ABI 6 launch slot/name | Ordinary launch has no selected decoder; BIN metadata must agree | ABI6/appmeta/launch QEMU |
 | `@FREQ` | S: `f=<Hz> rx=main trv=0` | Single main receiver; no transverter claim | STATIC VERIFIED, decoder/file exercise QEMU |
 | `@MYCALL` | S: native MY CALL text | Trimmed/validated stock field | STATIC VERIFIED, file wrappers QEMU scoped |

@@ -1,6 +1,6 @@
 # Native MODE integration
 
-IC-10 / SK-02–05. SQ6EMM already selected registered ICAP decoders through a native RTTY/EXTRA selector. The project adapts the mechanism to IC-7300 command tables and adds manifest-driven RF policy and decoder-aware Homebrew launch.
+SQ6EMM already selected registered ICAP decoders through a native RTTY/EXTRA selector. The project adapts the mechanism to IC-7300 command tables and adds manifest-driven RF policy and decoder-aware Homebrew launch.
 
 Only the intended MODE RTTY button is intercepted; other contexts fall through to stock handling. The decoder registry drives both that selector and Homebrew Apps. Both routes start registered SKIM in the same decoder context and open native DECODE. MODE cycling can prefer the previous compatible RF mode. The Homebrew picker uses the manifest's configured activation without that sequence history.
 

@@ -1,13 +1,17 @@
 # Changelog
 
-## Local publication preparation — 2026-12-12
+## Native applications and hardware acceleration — 2026-12-12
 
-Expanded the documentation from the initial project/finding/hardware reports into Homebrew, platform architecture, developer porting preview, applications, findings, validation, tooling and historical research. Prepared the original standalone catalog source correction against the pinned upstream revision. No firmware build, commit, tag, release or external publication accompanies these changes.
+- Present the independent firmware engineering platform, native background execution, reusable runtime and developer workflow.
+- Document ARM VFPv3-D16 acceleration and owner-supplied physical results: eight-channel SKIM load falls from typically 115–140% to 11–13%, with real-time contest CW decoding and no observed audio loss in the accelerated tests.
+- Add the subsequent four-channel campaign: 5–6% load, 7–17 ms longest blocks and eight minutes without observed audio loss across 80 m and 40 m; seven starts within a 25-minute session.
+- Add architecture and benchmark references; distinguish published documentation/catalog patch from software awaiting public distribution.
+- Replace internal milestone narrative and obsolete limitations with descriptive implementation names while retaining useful historical artifact and numerical evidence.
 
-## Engineering milestones documented
+## Earlier engineering documented
 
-- 2026-12-12: frozen `icap-beta1-md4`; initial 120/121 QEMU checks and isolated RTX 38/38; later owner-reported physical installation/operation and one-channel SKIM decoding. Post-freeze SKDIAG is separate.
-- 2026-12-11: internal milestone M1: native window/ABI 5; internal milestone M2: task relocation, ABI 6 and native decoder lifecycle; historical prototypes superseded as recorded.
-- 2026-12-10: firmware map/loader audit and implemented independent catalog flags correction.
+- 2026-12-12: initial software floating-point artifact preserved; initial emulator checks 120/121 and isolated RTX checks 38/38; owner-reported physical installation and CW decoding.
+- 2026-12-11: native windows and ABI 5, followed by task relocation, ABI 6 and native decoder lifecycle.
+- 2026-12-10: firmware map/loader analysis and independent catalog flags correction.
 
-These dates describe engineering evidence, not public software release dates. Existing committed documentation history is preserved.
+Dates describe engineering evidence and documentation, not public software release dates. This update performs no firmware build or new emulator/hardware test.

@@ -1,8 +1,8 @@
 # QEMU setup and instrumentation
 
-HB-11 / IC-12 / AM-01. Jeskko supplied the RZ/A1H machine, all inspected device models, MMIO map, audio stimulus and base QMP/GDB/SDK test tools. QEMU base is 11.1.1 `c3d48b7d1e89604920e5b81b91140c2ad39a1943`.
+Jeskko supplied the RZ/A1H machine, all inspected device models, MMIO map, audio stimulus and base QMP/GDB/SDK test tools. QEMU base is 11.1.1 `c3d48b7d1e89604920e5b81b91140c2ad39a1943`.
 
-Local setup selected SDL/Ninja options and two-job builds; GUI wrapper changes made the cursor visible. These loose development files were preserved outside tagged MD4 loader changes. The frozen tracked QEMU delta only wires existing upstream machine sources into Kconfig/Meson. All 25 compared device source files match pinned Homebrew. No new machine, SDHI, DMAC or guest mapping is attributed to the project.
+Local setup selected SDL/Ninja options and two-job builds; GUI wrapper changes made the cursor visible. These loose development files were preserved outside tagged software floating-point baseline loader changes. The frozen tracked QEMU delta only wires existing upstream machine sources into Kconfig/Meson. All 25 compared device source files match pinned Homebrew. No new machine, SDHI, DMAC or guest mapping is attributed to the project.
 
 Original contributions are bounded diagnostic controllers and new scenarios: catalog consumers, task scheduling/load, safe stop during I/O, metadata/ABI, decoder mode policy, UI restoration, scope continuity, synthetic SKIM audio/pitch and updater/rollback fixtures. [Regression coverage](../validation/emulator-regression.md).
 

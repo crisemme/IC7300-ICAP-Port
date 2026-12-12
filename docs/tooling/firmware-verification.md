@@ -1,6 +1,6 @@
 # Firmware binary provenance and preflight
 
-HB-10 / HB-13 / AM-03 / AM-07. Jeskko already supplied extraction, LZSS/container tools, repacking, regenerated checksums and release round trips. The project's additional method compares exact stock and candidate artifacts with a revision-specific **allowed-change-window** model.
+Jeskko already supplied extraction, LZSS/container tools, repacking, regenerated checksums and release round trips. The project's additional method compares exact stock and candidate artifacts with a revision-specific **allowed-change-window** model.
 
 1. Identify stock DAT/body with size and SHA-256. Separate container file offsets, flash placement and decompressed CPU addresses.
 2. Compare preserved container components and decompressed body. Reject changes outside enumerated hook/table/padding/loader windows.
@@ -9,6 +9,6 @@ HB-10 / HB-13 / AM-03 / AM-07. Jeskko already supplied extraction, LZSS/containe
 5. For RTX, check relocated arrays' alignment, zero initialization, disjointness and bounds; all expected table/pool literals, 11→12 configuration and unchanged stack-pool/private state.
 6. Compare native updater flash regions separately, including inactive/active slots and marker.
 
-Frozen verifier `scripts/verify_loader.py` records passing MD4 checks in the audit. It checks ten active-TCB literals and three pool literals, two configuration changes and no residual old table/pool literals. There are 136 changed bytes in the original body span, plus padding/loader/container effects. Counts and allowlists cannot be reused blindly for another firmware.
+Frozen verifier `scripts/verify_loader.py` records passing software floating-point baseline checks in the audit. It checks ten active-TCB literals and three pool literals, two configuration changes and no residual old table/pool literals. There are 136 changed bytes in the original body span, plus padding/loader/container effects. Counts and allowlists cannot be reused blindly for another firmware.
 
-The pre-UI audit independently inspected decompression, RAM use, ISR and RTX paths. Literal scans cannot prove absence of all aliases or future allocations. Passing static checks does not prove cache correctness, recovery or RF behavior. Corrupted input rejection is a distinct QEMU negative control. [Finding 008](../findings/008-firmware-preflight.md), [baseline identity](../validation/md4-baseline.md).
+The pre-UI audit independently inspected decompression, RAM use, ISR and RTX paths. Literal scans cannot prove absence of all aliases or future allocations. Passing static checks does not prove cache correctness, recovery or RF behavior. Corrupted input rejection is a distinct QEMU negative control. [Finding 008](../findings/008-firmware-preflight.md), [baseline identity](../validation/software-floating-point-baseline.md).

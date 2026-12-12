@@ -9,4 +9,4 @@ The port uses pinned upstream `e30b97bd76c8ac150d632b672700e6f430c4514f`. Five c
 - [Physical performance and SKDIAG](hardware-performance.md).
 - [Limitations](limitations.md).
 
-Real over-the-air decoding is HARDWARE VERIFIED — OWNER REPORTED at one channel. General service compatibility and each individual UI feature are not thereby physically verified.
+Real-time eight-channel and subsequent four-channel over-the-air decoding are HARDWARE VERIFIED — OWNER REPORTED. See the [hardware benchmark](../../validation/hardware-vfp-benchmark.md). General service compatibility and each individual UI feature are not thereby physically verified.

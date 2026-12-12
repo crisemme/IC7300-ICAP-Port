@@ -1,10 +1,10 @@
-<a id="frozen-md4-manifest-reference"></a>
+<a id="application-manifest-reference"></a>
 
 # IC7300-ICAP-Port application manifest reference
 
-This documents the application builder schema in the first hardware-validated experimental baseline (internal identifier `icap-beta1-md4`), not a separate public application standard. The builder and compatibility runtime sources are not distributed here.
+This documents the application builder schema in the first hardware-validated experimental baseline, not a separate public application standard. The builder and compatibility runtime sources are not distributed here.
 
-IC-05 / IC-09 / IC-13. This schema is derived from pinned `build_icap_app.py:main/manifest_modes/append_meta`, not its older ABI-v5 docstring. The application builder emits **Homebrew ABI 6**. No FPU configuration field is part of this reference.
+This schema is derived from pinned `build_icap_app.py:main/manifest_modes/append_meta`, not its older ABI-v5 docstring. The application builder emits **Homebrew ABI 6**. No FPU configuration field is part of this reference.
 
 | Field | Required / default | Implemented effect |
 | --- | --- | --- |

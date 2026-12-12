@@ -12,7 +12,8 @@ Evidence labels apply to a stated assertion and scope, not an entire component i
 
 Older documents retain historical labels such as STATICALLY_VERIFIED and PASS; interpret their scope through this table and their original context. A successful boot is not per-feature validation.
 
-- [Frozen MD4 baseline](md4-baseline.md): authoritative identity and verification.
+- [Physical hardware VFP benchmark](hardware-vfp-benchmark.md): eight-channel comparison and subsequent four-channel campaign.
+- [Initial software floating-point baseline](software-floating-point-baseline.md): authoritative identity and verification.
 - [Emulator regression](emulator-regression.md): initial 120/121 and isolated RTX rerun.
 - [Native update and rollback](native-update-and-rollback.md): both slots, negative control, historical NO-GO.
 - [Validation 001: first physical milestone](001-first-physical-hardware-validation.md): owner-reported install, cold restart, RX, actual TX and real CW.

@@ -1,67 +1,54 @@
-# IC7300-ICAP-Port
+# Native applications and hardware-accelerated signal processing on the Icom IC-7300.
 
-Independent Homebrew engineering, reusable ICAP source porting and native application integration for the **Icom IC-7300 1.42**, by **Cristiano Maranci (IZ0IEN)**.
+**IC7300-ICAP-Port** is an independent firmware reverse-engineering and software engineering project by **Cristiano Maranci (IZ0IEN)**. It extends **Icom IC-7300 firmware 1.42 without access to the original firmware source code**, enabling native applications and reusable services on the radio itself.
 
-This project extends and audits jeskko's IC-7300 Homebrew infrastructure, maps SQ6EMM's ICAP contracts onto IC-7300 firmware services, and develops cross-model semantic matching and verification tools. **SKIM is the first successful worked application port**, within a platform designed for further source ports.
+**ARM VFPv3-D16 hardware floating-point acceleration** makes real-time multichannel signal processing practical on physical hardware. SKIM is the first successful demonstration of this application platform; further applications and firmware research are its continuing objective.
 
-**Experimental physical milestone — December 12, 2026:** Cristiano reports successful native SD installation of the **first hardware-validated experimental baseline** (internal identifier `icap-beta1-md4`, abbreviated MD4 in historical records), boot, cold restart, native UI, RX, actual TX and real over-the-air SKIM CW decoding. A reduced single-channel configuration ran for 18 minutes without logged audio overruns. Eight-channel throughput is insufficient in this baseline. These are **HARDWARE VERIFIED — OWNER REPORTED** observations on one radio; individual feature coverage and recovery remain limited.
+## Hardware acceleration — from software overload to real-time multichannel decoding
 
-**[Developer Guide — Porting IC-705 ICAP applications to the IC-7300](docs/porting/README.md)** · [Documentation index](docs/README.md) · [Frozen baseline identity](docs/validation/md4-baseline.md) · [Roadmap](ROADMAP.md)
+Comparative tests on a physical IC-7300 used the same default eight-channel SKIM configuration:
 
-## Original Project Contributions
+| Metric | Software floating-point | Hardware VFP acceleration |
+|---|---:|---:|
+| Simultaneous CW channels | 8 | 8 |
+| Typical processing load | 115–140% | 11–13% |
+| Observed processing load range | 79–144% | 11–13% |
+| Longest processing block | 49–161 ms | 25–42 ms |
+| Audio loss | Up to 14 events/min | Zero observed |
 
-### Standalone Homebrew engineering
+This is an **approximately 10-fold reduction in reported processing load**, or **approximately 90% less processing demand** for this workload. Hardware acceleration enabled successful **real-time eight-channel CW decoding**, including real over-the-air contest signals, with **no observed audio loss** and substantial remaining processing headroom.
 
-- **Implemented catalog flags correction**, independent of ICAP and SKIM: restore 16-bit indices `0x0881–0x088f` where an 8-bit consumer aliases them to `0x0081–0x008f`, displacing the flags address by **0xA000 (40,960 bytes)**. The targeted `hb_catalog_flags_index` thunk is present in frozen MD4. [Finding 001](docs/findings/001-homebrew-catalog-index-truncation.md), [source-only candidate](patches/homebrew/catalog-index/README.md).
-- Loader ABI, stack, calling-convention, memory and pre-boot audits; static instruction/data cache ordering finding and conditional framebuffer coherency research. Cache corrections remain proposals. [Homebrew contributions](docs/homebrew/original-contributions.md).
-- Native updater tests from both slots, bidirectional rollback, byte-identical marker-only experiments and corrupted-input rejection in QEMU; firmware allowed-change-window verification and original diagnostic controllers. [Update and rollback](docs/validation/native-update-and-rollback.md).
-- Independent FUJIKO native demonstration application using the inherited SDK. [FUJIKO](docs/applications/fujiko/README.md).
+A subsequent four-channel campaign at **1600 Hz bandwidth** reported **5–6% load**, **7–17 ms** longest processing blocks and **zero observed audio loss during eight minutes of sustained operation across 80 m and 40 m**. The owner recorded **seven successful application starts within a 25-minute test session**, with successful live contest CW decoding. The session duration does not represent uninterrupted decoding.
 
-### ICAP platform architecture
+These are owner-supplied physical hardware log results. Reported load compares decoder processing wall time with audio duration and includes scheduler preemption; it is **not a universal CPU performance benchmark**. VFP acceleration is a reusable platform capability for computationally intensive native applications. [Benchmark scope and evidence](docs/validation/hardware-vfp-benchmark.md).
 
-- Model-specific service adapter, stateful 12-to-8 kHz FIR audio bridge and manifest-based source builder.
-- Homebrew ABI 5 native application windows, then ABI 6 validated decoder metadata, registry and launch context.
-- **RTX task extension from 11 to 12 slots**, relocating task-control and pool structures and following relocated kernel literals; supervised background execution using Icom's existing scheduler.
-- **SD RPC lifetime protection**: atomic termination gate prevents new posts and delays memory teardown while outstanding I/O owns application storage.
-- Decoder-aware Homebrew and native MODE launch, RF compatibility/activation policy, native DECODE ownership, queued text, stock restoration and an independent spectrum cursor using native FFT/decimation.
+## Native application architecture
 
-Read the [platform architecture](docs/architecture/README.md), [RTX design](docs/architecture/rtx-task-management.md) and [filesystem lifecycle](docs/architecture/filesystem-io-lifecycle.md).
+- **Reusable ICAP compatibility runtime** maps application service contracts onto IC-7300 native firmware services.
+- **Native RTX scheduler extension from 11 to 12 task slots** enables supervised background application execution alongside the stock radio tasks.
+- **Native filesystem integration** includes application memory lifetime protection while outstanding I/O retains references to application storage.
+- **Real-time audio adaptation and resampling** bridges the inherited 12 kHz acquisition path to ICAP's 8 kHz contract with a stateful polyphase FIR converter.
+- **Native MODE, DECODE and spectrum integration** provides decoder launch policy, text/HOLD handling and spectrum ownership through existing radio facilities.
+- **Manifest-driven building and packaging** compiles source applications with the compatibility runtime and emits native application binaries and launch metadata.
+- **Hardware floating point** adds computational capacity for signal processing applications. [Architecture and implementation scope](docs/architecture/hardware-floating-point.md).
 
-### Firmware analysis and engineering tools
+Read the [architecture](docs/architecture/README.md), [developer porting guide](docs/porting/README.md) and [documentation index](docs/README.md).
 
-Normalized Ghidra instruction, string, literal and call-graph exports drive exact and heuristic cross-model code/data matching. Separate training and hand-checked regression anchors, confidence reports and unresolved cases bound the claims: **a semantic match does not establish ABI equivalence**. Original firmware map verification, binary preflight and QEMU instrumentation complement the matcher. [Tooling](docs/tooling/README.md), [addressing history](docs/research/memory-and-addressing.md).
+## Independent engineering and research
 
-### Application integration
+Cross-model firmware reverse engineering and automated semantic function matching use normalized instructions, strings, literals and call graphs to identify candidate native services. ABI, state and ownership still require verification. Independent firmware verification, diagnostic and regression tools cover binary change windows, task lifecycle, outstanding I/O, metadata, native UI and audio paths. [Tooling](docs/tooling/README.md).
 
-SKIM packaging preserves EA5JLJ's five core translation units. The SKIM application-source adaptation in this baseline is the **live CW pitch patch**; mode lifecycle, DECODE presentation and CW-centered spectrum come from the reusable platform. Both launch routes use the same decoder context. Historical sign adaptation and app-side audio epoch resets belong to the superseded prototype. [SKIM worked port](docs/applications/skim/README.md).
+Original Homebrew contributions include the implemented catalog flags correction, loader ABI extensions, scheduler relocation and lifecycle protection, alongside cache-ordering and memory/coherency research. The catalog correction restores 16-bit indices `0x0881–0x088f` where an 8-bit consumer displaces the flags address by **0xA000 (40,960 bytes)**. [Homebrew contributions](docs/homebrew/original-contributions.md), [standalone source patch](patches/homebrew/catalog-index/README.md).
 
-FUJIKO demonstrates independent Homebrew application work with a synthetic dashboard. Its name comes from Cristiano's **Debian 13 development machine**, where firmware research, reverse engineering, cross-platform development, emulation and validation took place. Debian 13 describes the development journey; it is not established as a mandatory host requirement.
+The native FUJIKO graphics demonstration is another independent application contribution. [Applications](docs/applications/README.md).
 
-### Experimental and physical validation
+## Foundations and developer availability
 
-The project added regression fixtures for tasks, outstanding I/O, metadata, ABI, mode transitions, DECODE, spectrum, synthetic CW and pitch. Frozen MD4 initially passed **120/121** checks; the isolated RTX suite subsequently passed **38/38**. The first PCM-writer sampling failure remains recorded. QEMU timing is not a hardware performance benchmark. [Evidence classification and results](docs/validation/README.md).
+Jeskko supplied the Homebrew loader, SDK, RX acquisition, firmware tools and emulator foundation. SQ6EMM supplied ICAP, its SDK and native selector/DECODE integration concepts. EA5JLJ supplied SKIM and its CW decoder. Icom supplies the native scheduler, radio firmware and services. The project extends these foundations with IC-7300-specific engineering.
 
-## Architecture and inherited foundations
+This repository publishes documentation and the standalone catalog source patch candidate. The compatibility runtime, downstream loader/SDK, application builder, hardware-accelerated software and diagnostic/regression sources await public distribution. The developer guide documents the existing workflow; this repository alone cannot build the application platform. No proprietary firmware image or general IC-705 `.APP` binary compatibility is supplied.
 
-```mermaid
-flowchart TD
-  A[EA5JLJ: SKIM application and decoder source] --> B[IZ0IEN: manifest and source-port builder]
-  C[SQ6EMM: ICAP SDK and service contracts] --> B
-  B --> D[IZ0IEN: IC-7300 compatibility runtime]
-  D --> E[jeskko: Homebrew loader and SDK foundation]
-  F[IZ0IEN: catalog fix, ABI extensions, RTX relocation, decoder policy] --> E
-  E --> G[Icom: native RTX, SD, PCM, UI, FFT and radio functions]
-  H[IZ0IEN: analysis, verification and regression tools] -. verify .-> D
-  H -. verify .-> E
-```
-
-Jeskko supplied the original loader, reserved app memory, RX acquisition, firmware tools and QEMU machine/device models. SQ6EMM supplied ICAP, the SDK and native selector/DECODE integration concepts. Icom supplied the radio firmware and native functionality. This project adapts and extends these foundations; it does not implement a new scheduler, PCM producer or CW decoder.
-
-## Availability, limitations and release status
-
-This repository supplies documentation and a reviewed standalone catalog **source patch candidate**. The ICAP runtime, builder, downstream loader and diagnostic sources are not yet distributed here; the porting guide is a preview of the evidenced engineering workflow. No production firmware, proprietary firmware image or general IC-705 `.APP` binary compatibility is offered.
-
-The ICAP compatibility runtime in this baseline has no ICAP network or TX service implementation; native stock TX remains operational. RTC conversion is wrong on observed hardware, occasional `ICAP_E_IO` is unresolved, native tuning-bar parity is unresolved, and default multichannel SKIM performance is inadequate. Physical rollback, external recovery, exhaustive interlock testing and long-term stability are **NOT TESTED**. Active FPU optimization requires separate validation and is outside this baseline. [Limitations](docs/applications/skim/limitations.md), [outstanding research](docs/research/outstanding-investigations.md).
+Genuine experimental limits include absent ICAP networking/TX services, unresolved occasional I/O errors and incomplete native tuning-bar parity. Physical recovery, exhaustive interlock and long-duration stability coverage remain incomplete. See [limitations](docs/applications/skim/limitations.md), [validation](docs/validation/README.md) and [roadmap](ROADMAP.md).
 
 ## Acknowledgements
 

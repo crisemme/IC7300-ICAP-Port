@@ -1,6 +1,6 @@
 # Emulator regression architecture
 
-IC-12. Project fixtures build on jeskko's existing machine models, audio stimulus, SDK tests and QMP/GDB helpers. They add scoped lifecycle, RF policy, metadata and decoder scenarios. Frozen `tests/run_regression.sh` records:
+Project fixtures build on jeskko's existing machine models, audio stimulus, SDK tests and QMP/GDB helpers. They add scoped lifecycle, RF policy, metadata and decoder scenarios. Frozen `tests/run_regression.sh` records:
 
 | Suite | Initial frozen result |
 | --- | --- |

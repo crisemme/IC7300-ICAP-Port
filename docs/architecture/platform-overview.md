@@ -18,4 +18,6 @@ Homebrew loader (jeskko + project extensions)
 
 UI operations run on the native UI thread. The app runs in the added low-priority RTX slot. RX acquisition runs in the inherited ISR hook; 12-to-8 kHz conversion runs in app context. Stock SD dispatch retains pointers until completion, requiring an explicit lifetime gate before forced task teardown.
 
+Hardware VFPv3-D16 acceleration supports application computation; see [floating-point architecture](hardware-floating-point.md) and [physical results](../validation/hardware-vfp-benchmark.md).
+
 The native service map is specific to firmware 1.42. Function matching can help find another model's service but does not validate its ABI, shared state or ownership rules. See [matching](../tooling/firmware-semantic-matching.md) and [compatibility](../porting/service-compatibility.md).

@@ -1,18 +1,15 @@
-# Hardware performance and SKDIAG
+# SKIM physical hardware performance
 
-SK-10, December 12, after the freeze. With MD4 unmodified, the owner used EA5JLJ's existing SKIM logs to compare default eight-channel and reduced single-channel configurations.
+Hardware VFP acceleration enabled real-time eight-channel CW decoding on the physical IC-7300, including over-the-air contest signals. The same default configuration moved from typically 115–140% reported processing load with software floating point to 11–13% with hardware acceleration, with zero observed audio loss in the accelerated tests.
 
-| Configuration | Owner-reported observation |
-| --- | --- |
-| Eight channels, 250–2500 Hz | 102–144% reported load in overloaded intervals; longest block 49–161 ms; 1–14 audio losses/minute; fragmentary decoding |
-| One channel, 300–1300 Hz | Useful real CW decoding, including calls/exchanges; 18 minutes with zero logged audio overruns |
+A subsequent four-channel, 1600 Hz campaign reported 5–6% load and longest blocks of 7–17 ms. Eight minutes of sustained operation across 80 m and 40 m had zero observed audio loss. Seven successful starts occurred within a 25-minute test session; this is not 25 minutes of uninterrupted decoding. Live contest CW decoding succeeded.
 
-Single-channel logs initially reported 45–51% load, later 8–10%. This load measures wall time inside decoder processing against audio time, including preemption by higher-priority stock tasks. It is not an isolated CPU instruction benchmark. UI load as an explanation for the change is INFERRED. Residual character errors remain unexplained. Zero overruns does not prove no gap interpolation or sample draining occurred.
+See the [complete comparison, evidence and interpretation](../../validation/hardware-vfp-benchmark.md). These are owner-supplied physical hardware log results, not a universal CPU benchmark.
 
-MD4 uses soft floating point. The unchanged upstream IC-705 build uses hardware floating point. Static call-site analysis found substantial soft-float work, making it a plausible throughput contributor; scheduler/UI preemption also matters. QEMU's eight-channel 26–31% logs do not establish a universal QEMU-to-radio speed ratio. No FPU resolution is claimed here.
+## Additional historical evidence and diagnostics
 
-Project SKDIAG (`f5c5caa92bb75871881db6fcffb985bda4c1bfcf`) is a separate post-freeze window app: 30-second read-loop phase, then 90-second phase adding unmodified `cwdec.c`. It records 12/8 kHz sample delivery, read gap, overruns, gap-fill count, processing time and decoded characters, with an arithmetic benchmark. It does not edit the decoder algorithm or measure generation-to-native-display latency.
+The initial software floating-point implementation also demonstrated useful one-channel real CW decoding, with 18 minutes without logged audio overruns. Its one-channel reported load varied from 45–51% to 8–10%; scheduler/UI preemption affects wall-time measurements. This historical result does not describe the accelerated multichannel capability.
 
-QEMU smoke reached both phases and wrote logs: phase B reported 14% load, longest block 4 ms, max read gap 9 ms, zero overruns and 517 characters with the test stimulus. A physical SKDIAG run was not established. The owner logs also exposed wrong RTC timestamps; decoding timing uses sample counts and monotonic ticks, not that calendar field.
+Project SKDIAG (`f5c5caa92bb75871881db6fcffb985bda4c1bfcf`) is a separate diagnostic application: a 30-second read-loop phase followed by 90 seconds adding unmodified `cwdec.c`. It records sample delivery, read gaps, overruns, gap-fill count, processing time and decoded characters, with an arithmetic benchmark. It does not measure generation-to-native-display latency.
 
-Evidence is HARDWARE VERIFIED — OWNER REPORTED for the SKIM observations, STATIC VERIFIED for code/build inspection, QEMU VERIFIED for SKDIAG smoke. [Remaining limitations](limitations.md).
+Historical QEMU smoke reached both phases: phase B reported 14% load, a 4 ms longest block, a 9 ms maximum read gap, zero overruns and 517 characters with the test stimulus. A physical SKDIAG run was not established. These emulator results are distinct from the physical SKIM benchmark. Diagnostic sources await public distribution.

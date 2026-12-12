@@ -16,7 +16,7 @@ If dirty outer-cache lines remain relative to VDC5, L1-only maintenance could be
 
 ## Technical evidence
 
-`gfx.c` is byte-identical across baseline and MD4. None of nine frozen app ELFs links `hb_gfx*` or `dcache_clean`. [SD routing](005-sd-dma-loading.md) also bounds the hypothesis.
+`gfx.c` is byte-identical across baseline and software floating-point baseline. None of nine frozen app ELFs links `hb_gfx*` or `dcache_clean`. [SD routing](005-sd-dma-loading.md) also bounds the hypothesis.
 
 ## Implemented correction, if any
 
@@ -28,7 +28,7 @@ STATIC VERIFIED source and linked-symbol absence; physical effect INFERRED, NOT 
 
 ## Remaining limitations
 
-Do not declare a demonstrated hardware defect. Need actual bus/cache routing, PL310 AUX/revision and framebuffer stress. No MD4 app exposure through this linked path was found.
+Do not declare a demonstrated hardware defect. Need actual bus/cache routing, PL310 AUX/revision and framebuffer stress. No software floating-point baseline app exposure through this linked path was found.
 
 ## Upstream attribution
 

@@ -1,15 +1,15 @@
 # Native update and bidirectional rollback
 
-HB-08–10. This project independently validates **Icom's existing updater and two-slot design**, following jeskko's prior boot/update research. It does not introduce a bootloader or automatic fallback.
+This project independently validates **Icom's existing updater and two-slot design**, following jeskko's prior boot/update research. It does not introduce a bootloader or automatic fallback.
 
-Historical QEMU tests used the exact [MD4 candidate](md4-baseline.md), stock 1.42, saved flash writes and a fresh process for cold boot. The UI path was MENU → SET → SD Card → Firmware Update, agreement, no backup, select file, hold YES. Input rejection was tested with one byte flipped at DAT offset `0x100000`, without fixing its checksum.
+Historical QEMU tests used the exact [software floating-point baseline candidate](software-floating-point-baseline.md), stock 1.42, saved flash writes and a fresh process for cold boot. The UI path was MENU → SET → SD Card → Firmware Update, agreement, no backup, select file, hold YES. Input rejection was tested with one byte flipped at DAT offset `0x100000`, without fixing its checksum.
 
 | Case | Initial state / action | Observed QEMU result |
 | --- | --- | --- |
-| A1 | Stock A active; install MD4 | 37 slot-B blocks plus marker; MD4 restart/cold boot; updater reachable |
-| A2 | MD4 B active; native rollback to stock A | Only marker block written; stock restart/cold boot |
-| B1 | Stock B active; install MD4 | 32 differing slot-A blocks plus marker; MD4 restart/cold boot; updater reachable |
-| B2 | MD4 A active; native rollback to stock B | Only marker block written; stock restart/cold boot |
+| A1 | Stock A active; install software floating-point baseline | 37 slot-B blocks plus marker; software floating-point baseline restart/cold boot; updater reachable |
+| A2 | software floating-point baseline B active; native rollback to stock A | Only marker block written; stock restart/cold boot |
+| B1 | Stock B active; install software floating-point baseline | 32 differing slot-A blocks plus marker; software floating-point baseline restart/cold boot; updater reachable |
+| B2 | software floating-point baseline A active; native rollback to stock B | Only marker block written; stock restart/cold boot |
 | C1 | Stock A; corrupted candidate | “Illegal Data.” before any flash write; stock remains |
 | R1/R2 | Edit only marker in disposable A1/B1 result | Cold boot stock; images byte-for-byte identical to A2/B2 respectively |
 

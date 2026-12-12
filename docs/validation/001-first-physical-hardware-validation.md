@@ -4,12 +4,12 @@
 - Developer and operator: Cristiano Maranci, IZ0IEN
 - Hardware: Icom IC-7300
 - Base firmware: 1.42
-- Experimental baseline: icap-beta1-md4
+- Implementation: initial software floating-point baseline
 - Evidence: HARDWARE VERIFIED — OWNER REPORTED (scoped observations below)
 
 ## Overview
 
-The MD4 experimental firmware was successfully installed
+The software floating-point baseline experimental firmware was successfully installed
 on a physical IC-7300 using the native Icom SD card
 firmware update procedure.
 
@@ -62,12 +62,13 @@ real-world CW decoding.
 The reduced configuration operated for 18 minutes
 without logged audio overruns.
 
-Decoder performance optimization remains an active
-development objective.
+These are historical software floating-point observations. Subsequent
+[hardware VFP tests](hardware-vfp-benchmark.md) demonstrate real-time
+eight-channel decoding with no observed audio loss in those tests.
 
 ## Previous emulation validation
 
-The frozen MD4 baseline was exercised through a QEMU
+The initial software floating-point baseline was exercised through a QEMU
 regression suite covering 121 checks.
 
 The initial run passed **120/121** checks, including RTX **37/38**.
@@ -91,7 +92,7 @@ The following are not established by this milestone:
 
 ## Conclusion
 
-The MD4 baseline represents the first successful physical
+The software floating-point baseline represents the first successful physical
 hardware milestone of IC7300-ICAP-Port.
 
 Native radio operation, including reception and transmission,

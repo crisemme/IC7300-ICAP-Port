@@ -1,6 +1,6 @@
 # Audio bridge
 
-IC-04 / SK-08. Icom supplies the stock PCM producer. Jeskko's inherited Homebrew ISR path taps 48 kHz RX blocks and decimates to a 12 kHz ring. SQ6EMM defines ICAP's 8 kHz audio service contract. The project's reusable bridge adds stateful **12-to-8 kHz 3:2 polyphase FIR resampling**, using a 193-tap filter and 64-bit accumulation in the app task. SKIM's decoder and PCM read loop remain EA5JLJ's work.
+Icom supplies the stock PCM producer. Jeskko's inherited Homebrew ISR path taps 48 kHz RX blocks and decimates to a 12 kHz ring. SQ6EMM defines ICAP's 8 kHz audio service contract. The project's reusable bridge adds stateful **12-to-8 kHz 3:2 polyphase FIR resampling**, using a 193-tap filter and 64-bit accumulation in the app task. SKIM's decoder and PCM read loop remain EA5JLJ's work.
 
 The 16,384-sample 12 kHz ring represents about 1.37 seconds. Overrun drains the queue, resets FIR history and reports `ICAP_E_OVERRUN`. RX settings changes also drain/reset the stream. The inherited acquisition path detects missing block timing and inserts interpolated samples; gap counts distinguish this from ring overruns. Pitch/filter/mode resets can drain samples without counting them as overruns. The runtime suppresses tapped RX audio while TX is observed; exhaustive TX transitions are NOT TESTED.
 

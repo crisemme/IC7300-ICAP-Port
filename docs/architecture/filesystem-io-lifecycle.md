@@ -1,6 +1,6 @@
 # Filesystem I/O lifetime protection
 
-IC-08. This is an original robustness contribution to the reusable runtime. It addresses ownership of storage during queued **Icom SD RPC**, independently of the [DMA app-loading observation](../findings/005-sd-dma-loading.md).
+This is an original robustness contribution to the reusable runtime. It addresses ownership of storage during queued **Icom SD RPC**, independently of the [DMA app-loading observation](../findings/005-sd-dma-loading.md).
 
 Forced-stop experiments showed delayed CPU/DMA writes after terminating the original requesting task. A posted request retained path, buffer, result-pointer and scratch storage, including addresses on the app stack. Terminating the task and reusing that storage before the SD dispatcher completes can corrupt later allocations.
 

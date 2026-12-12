@@ -1,8 +1,8 @@
 # Developer Guide — Porting IC-705 ICAP applications to the IC-7300
 
-**Workflow preview, first hardware-validated experimental baseline (`icap-beta1-md4`).** This documentation repository cannot independently build applications. The compatibility runtime, downstream loader/SDK, source builder and regression harness are not distributed here. The steps below describe the existing engineering implementation, not currently downloadable project tooling. Publicly available upstream source alone is insufficient.
+**Workflow preview, first hardware-validated experimental baseline.** This documentation repository cannot independently build applications. The compatibility runtime, downstream loader/SDK, source builder and regression harness are not distributed here. The steps below describe the existing engineering implementation, not currently downloadable project tooling. Publicly available upstream source alone is insufficient.
 
-Prerequisites for a future source release: the pinned [component revisions](../validation/md4-baseline.md), licensed app source, ARM GCC/binutils (recorded GCC 14.2.1), Python 3, patch, the downstream Homebrew SDK and ABI 6 loader pinned for this baseline, upstream ICAP SDK, and QEMU with jeskko's machine plus project fixtures. SD image staging used mtools. Debian 13 was the FUJIKO host environment, not a proven platform requirement. Exact whole-workspace relocatability and bit-for-bit rebuilds remain unestablished.
+Prerequisites for a future source release: the pinned [component revisions](../validation/software-floating-point-baseline.md), licensed app source, ARM GCC/binutils (recorded GCC 14.2.1), Python 3, patch, the downstream Homebrew SDK and ABI 6 loader pinned for this baseline, upstream ICAP SDK, and QEMU with jeskko's machine plus project fixtures. SD image staging used mtools. Debian 13 was the FUJIKO host environment, not a proven platform requirement. Exact whole-workspace relocatability and bit-for-bit rebuilds remain unestablished.
 
 ## Quickstart
 

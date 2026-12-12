@@ -4,7 +4,7 @@ Classification: Validation/research result; HB-08/09.
 
 ## Scope
 
-Exact MD4 and stock 1.42, both initial slot states in QEMU.
+Exact software floating-point baseline and stock 1.42, both initial slot states in QEMU.
 
 ## Original behavior
 

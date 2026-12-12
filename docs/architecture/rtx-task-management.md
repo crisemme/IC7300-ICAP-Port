@@ -1,8 +1,8 @@
 # RTX scheduler extension and lifecycle
 
-IC-07 / AM-10. Original Homebrew enters apps on the UI thread and cooperatively yields. The project adapts **Icom's existing RTX scheduler** to run native background applications; it does not implement a new scheduler. SQ6EMM's task-oriented ICAP architecture informed this work.
+Original Homebrew enters apps on the UI thread and cooperatively yields. The project adapts **Icom's existing RTX scheduler** to run native background applications; it does not implement a new scheduler. SQ6EMM's task-oriented ICAP architecture informed this work.
 
-An initial stock task-create experiment failed to return through SVC. Historical calls used even pointers for Thumb routines. Runtime commit `b1c2a12` corrected create `0x20188175`, free-slot `0x2018763d`, delay `0x20186d0d`, terminate `0x201870fd`. This exposed a second independent obstacle: all **11 task slots** were occupied.
+Native RTX service entry points use Thumb function pointers: create `0x20188175`, free-slot `0x2018763d`, delay `0x20186d0d`, terminate `0x201870fd`. All **11 stock task slots** were occupied, requiring a capacity extension.
 
 Loader commit `a95a80868606c9feab781df5be55006f0dd3d8fa` extends capacity **11→12**, relocates active task-control and pool arrays into loader memory and redirects 13 kernel literals plus two configuration values. Runtime follows the relocated kernel literal at `0x20188344` instead of assuming the old table address. Frozen table/pool addresses are `0x20602808` / `0x20602588`; source-derived symbols, not those artifact addresses, govern new builds.
 

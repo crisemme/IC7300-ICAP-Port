@@ -1,15 +1,15 @@
-# Frozen MD4 baseline
+# Initial software floating-point baseline
 
-`icap-beta1-md4`, frozen December 12, 2026 at 11:36; build recorded at 10:33. MD4 is an internal engineering milestone identifier, not a manifest format, API or software component. The descriptive public name is **first hardware-validated experimental baseline**; it is not a public firmware release version.
+Historical artifact identifier: `icap-beta1-md4`, frozen December 12, 2026 at 11:36; build recorded at 10:33. This is the **initial software floating-point implementation**, not a public release version.
 
-The implementation reference for this publication is the frozen build and pinned sources, excluding later diagnostics and active FPU work.
+These pinned identities support reproducibility of the initial implementation and its verification. They do not identify the later hardware-accelerated software. See the [physical VFP benchmark](hardware-vfp-benchmark.md) for current performance evidence.
 
 | Input/component | Pinned identity |
 | --- | --- |
 | IC-7300 base | 1.42; DAT SHA-256 `8cf5324a126f105cd2307c30b191b9dd8183f86b2c8bf229e61bf9a6a8c32f32` |
 | Jeskko Homebrew foundation | `84fb65b457f00bddcf5fb3d044e9f29dad3be48b` |
-| MD4 loader/SDK | `db4a4df31e6227f33e126334b20405fc6fe04634` |
-| MD4 compatibility runtime | `be99496a07555744722bbfa554a2a2fb63ca51f1` |
+| software floating-point baseline loader/SDK | `db4a4df31e6227f33e126334b20405fc6fe04634` |
+| software floating-point baseline compatibility runtime | `be99496a07555744722bbfa554a2a2fb63ca51f1` |
 | SQ6EMM ICAP SDK | `a955722109900952f11ebec508f15b1052498057` |
 | EA5JLJ SKIM | `e30b97bd76c8ac150d632b672700e6f430c4514f` |
 | SQ6EMM firmware research reference | `1c954fca97da861c015561cf878a70a260610f60`, IC-705 1.41E v17 |

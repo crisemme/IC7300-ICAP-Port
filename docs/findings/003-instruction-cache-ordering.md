@@ -4,7 +4,7 @@ Classification: Static ordering finding; HB-05.
 
 ## Scope
 
-Inherited loader `cache_sync`, present unchanged in MD4.
+Inherited loader `cache_sync`, present unchanged in software floating-point baseline.
 
 ## Original behavior
 
@@ -20,7 +20,7 @@ Pinned source and frozen ELF retain adjacent operations at `0x2060072c/0x2060073
 
 ## Implemented correction, if any
 
-Proposed only: separate clean/invalidate loops with intermediate DSB; not applied to MD4.
+Proposed only: separate clean/invalidate loops with intermediate DSB; not applied to software floating-point baseline.
 
 ## Validation status
 

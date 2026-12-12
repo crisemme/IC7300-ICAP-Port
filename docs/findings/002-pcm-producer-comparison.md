@@ -4,7 +4,7 @@ Classification: Research result; IC-02/04, SK-10.
 
 ## Scope
 
-IC-705 ICAP versus IC-7300 MD4 RX delivery.
+IC-705 ICAP versus IC-7300 software floating-point baseline RX delivery.
 
 ## Original behavior
 

@@ -10,6 +10,6 @@ SQ6EMM's SDK `examples/hello/hello.c` at `a955722109900952f11ebec508f15b10524980
 
 Use the licensed upstream file with the [HELLO manifest](manifest-reference.md) and [builder invocation](README.md). This guide describes existing validated code rather than introducing a new untested example implementation.
 
-Two limitations make HELLO instructive: its IC-705-versus-IC-9700 ternary labels `radio_id=0x7300` as IC-9700, so a real port should adapt the cosmetic model test; and clock display does not prove correct hardware RTC conversion. MD4's observed physical timestamps are wrong. Native window live-redraw parity also remains limited.
+HELLO's IC-705-versus-IC-9700 ternary labels `radio_id=0x7300` as IC-9700; adapt that cosmetic model test when porting. Native window live-redraw parity remains limited.
 
 For broader diagnostics, TICK exercises sleep/task identity, WORK scheduling load, XDEC decoder metadata/output, XFIO filesystem operations and XKIO stop during outstanding I/O. These are engineering fixtures, not a claim that arbitrary SDK apps already work. Their sources and the builder await a separate source release.
