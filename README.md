@@ -1,6 +1,9 @@
 # Native applications and hardware-accelerated signal processing on the Icom IC-7300.
 
 **IC7300-ICAP-Port** is an independent firmware reverse-engineering and software engineering project by **Cristiano Maranci (IZ0IEN)**. It extends **Icom IC-7300 firmware 1.42 without access to the original firmware source code**, enabling native applications and reusable services on the radio itself.
+<img width="1024" height="576" alt="WhatsApp Image 2026-12-12 at 21 16 50" src="https://github.com/user-attachments/assets/5630142a-f5cf-4e8b-99b4-b82ba6611e89" />
+
+*Hardware-accelerated SKIM CW decoding running natively on my physical Icom IC-7300.*
 
 **ARM VFPv3-D16 hardware floating-point acceleration** makes real-time multichannel signal processing practical on physical hardware. SKIM is the first successful demonstration of this application platform; further applications and firmware research are its continuing objective.
 
