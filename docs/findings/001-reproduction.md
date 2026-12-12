@@ -101,7 +101,7 @@ The expected byte `0x07` is a source-derived value for a populated extended row,
 
 The affected path requires a type-3 row with an extended index and execution of the catalog flag consumer. One application is sufficient to reach index `0x882`; more than 255 applications are not required.
 
-The historical Fix 3B was statically checked against local build artifacts. Those artifacts and the downstream loader sources are not included in this initial documentation release, so independent verification of the corrective implementation itself is not covered by this procedure.
+The historical Fix 3B was statically checked against local build artifacts. The built artifacts are not distributed. The original source-only correction is now provided as an [isolated candidate](../../patches/homebrew/catalog-index/README.md), with source applicability and inspection instructions. This preserved static procedure verifies the defect rather than executing the fix.
 
 Full before/after runtime tests of the fifteen flag lookups, observable UI impact, and hardware validation remain outstanding. No crash, redirected callback or RF malfunction is established by this procedure.
 

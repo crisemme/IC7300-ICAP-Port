@@ -1,135 +1,74 @@
-# IC-7300 ICAP Port
+# IC7300-ICAP-Port
 
-**Bringing the IC-705 native application ecosystem to the Icom IC-7300 amateur radio transceiver.**
+Independent Homebrew engineering, reusable ICAP source porting and native application integration for the **Icom IC-7300 1.42**, by **Cristiano Maranci (IZ0IEN)**.
 
-Developed by **Cristiano IZ0IEN**.
+This project extends and audits jeskko's IC-7300 Homebrew infrastructure, maps SQ6EMM's ICAP contracts onto IC-7300 firmware services, and develops cross-model semantic matching and verification tools. **SKIM is the first successful worked application port**, within a platform designed for further source ports.
 
-**Status:** Experimental — operational on physical hardware.  
-**Target firmware:** IC-7300 1.42.  
-**Reference platform:** IC-705 1.41E.
+**Experimental physical milestone — December 12, 2026:** Cristiano reports successful native SD installation of frozen **icap-beta1-md4**, boot, cold restart, native UI, RX, actual TX and real over-the-air SKIM CW decoding. A reduced single-channel configuration ran for 18 minutes without logged audio overruns. Eight-channel throughput is insufficient in MD4. These are **HARDWARE VERIFIED — OWNER REPORTED** observations on one radio; individual feature coverage and recovery remain limited.
 
-## Motivation
+**[Developer Guide — Porting IC-705 ICAP applications to the IC-7300](docs/porting/README.md)** · [Documentation index](docs/README.md) · [Frozen MD4 identity](docs/validation/md4-baseline.md) · [Roadmap](ROADMAP.md)
 
-Two independent open-source projects have opened new possibilities for Icom amateur radio transceivers:
+## Original Project Contributions
 
-- [SQ6EMM's Icom Custom Firmware](https://github.com/sq6emm/icom-custom-firmware) provides the ICAP application ecosystem for the IC-705, including native applications and digital mode decoding.
-- [Jeskko's IC-7300 Homebrew](https://github.com/jeskko/ic7300-homebrew) provides an application loader, SDK and emulation environment for the IC-7300.
+### Standalone Homebrew engineering
 
-This project aims to bridge these two ecosystems. Although the radios share architectural similarities, their firmware services, memory layouts, calling conventions and hardware capabilities cannot be assumed to be interchangeable.
+- **Implemented catalog flags correction**, independent of ICAP and SKIM: restore 16-bit indices `0x0881–0x088f` where an 8-bit consumer aliases them to `0x0081–0x008f`, displacing the flags address by **0xA000 (40,960 bytes)**. The targeted `hb_catalog_flags_index` thunk is present in frozen MD4. [Finding 001](docs/findings/001-homebrew-catalog-index-truncation.md), [source-only candidate](patches/homebrew/catalog-index/README.md).
+- Loader ABI, stack, calling-convention, memory and pre-boot audits; static instruction/data cache ordering finding and conditional framebuffer coherency research. Cache corrections remain proposals. [Homebrew contributions](docs/homebrew/original-contributions.md).
+- Native updater tests from both slots, bidirectional rollback, byte-identical marker-only experiments and corrupted-input rejection in QEMU; firmware allowed-change-window verification and original diagnostic controllers. [Update and rollback](docs/validation/native-update-and-rollback.md).
+- Independent FUJIKO native demonstration application using the inherited SDK. [FUJIKO](docs/applications/fujiko/README.md).
 
-## Project objective
+### ICAP platform architecture
 
-The primary objective is to establish a reusable ICAP-compatible application infrastructure for the IC-7300, rather than independently adapting each application to the radio firmware.
+- Model-specific service adapter, stateful 12-to-8 kHz FIR audio bridge and manifest-based source builder.
+- Homebrew ABI 5 native application windows, then ABI 6 validated decoder metadata, registry and launch context.
+- **RTX task extension from 11 to 12 slots**, relocating task-control and pool structures and following relocated kernel literals; supervised background execution using Icom's existing scheduler.
+- **SD RPC lifetime protection**: atomic termination gate prevents new posts and delays memory teardown while outstanding I/O owns application storage.
+- Decoder-aware Homebrew and native MODE launch, RF compatibility/activation policy, native DECODE ownership, queued text, stock restoration and an independent spectrum cursor using native FFT/decimation.
 
-The project focuses on:
+Read the [platform architecture](docs/architecture/README.md), [RTX design](docs/architecture/rtx-task-management.md) and [filesystem lifecycle](docs/architecture/filesystem-io-lifecycle.md).
 
-- Porting the ICAP runtime and adapting its platform-specific services.
-- Reusing native audio, DSP and user interface functionality wherever possible.
-- Integrating applications into the radio's existing operating environment.
-- Reducing the platform-specific development effort required for subsequent application ports.
-- Preserving original radio functionality and evaluating operational safety.
+### Firmware analysis and engineering tools
 
-The current approach prioritizes source-level application portability. General binary compatibility with existing IC-705 `.APP` files is not claimed.
+Normalized Ghidra instruction, string, literal and call-graph exports drive exact and heuristic cross-model code/data matching. Separate training and hand-checked regression anchors, confidence reports and unresolved cases bound the claims: **a semantic match does not establish ABI equivalence**. Original firmware map verification, binary preflight and QEMU instrumentation complement the matcher. [Tooling](docs/tooling/README.md), [addressing history](docs/research/memory-and-addressing.md).
 
-## Why SKIM?
+### Application integration
 
-SKIM, originally developed by [Pablo Torres EA5JLJ](https://github.com/ea5jlj/skim-ic705) for the SQ6EMM ICAP ecosystem, is the first application selected to validate the porting architecture. It is a useful integration case because it brings together several platform services:
+SKIM packaging preserves EA5JLJ's five core translation units. MD4's application-source change is the **live CW pitch patch**; mode lifecycle, DECODE presentation and CW-centered spectrum come from the reusable platform. Both launch routes use the same decoder context. Historical sign adaptation and app-side audio epoch resets belong to the superseded prototype. [SKIM worked port](docs/applications/skim/README.md).
 
-- Continuous PCM audio acquisition and digital signal processing.
-- Native display and operating mode integration.
-- CW pitch synchronization and spectrum visualization.
-- Application lifecycle and resource management.
+FUJIKO demonstrates independent Homebrew application work with a synthetic dashboard. Its name comes from Cristiano's **Debian 13 development machine**, where firmware research, reverse engineering, cross-platform development, emulation and validation took place. Debian 13 describes the development journey; it is not established as a mandatory host requirement.
 
-These requirements make SKIM a meaningful first test of the shared infrastructure. The objective is to reuse the resulting platform adaptations for future applications, rather than repeat the same integration work for each port.
+### Experimental and physical validation
 
-SKIM is the first application of the project, not its final objective.
+The project added regression fixtures for tasks, outstanding I/O, metadata, ABI, mode transitions, DECODE, spectrum, synthetic CW and pitch. Frozen MD4 initially passed **120/121** checks; the isolated RTX suite subsequently passed **38/38**. The first PCM-writer sampling failure remains recorded. QEMU timing is not a hardware performance benchmark. [Evidence classification and results](docs/validation/README.md).
 
-## Architecture
+## Architecture and inherited foundations
 
-```text
- IC-705 ICAP ecosystem             IC-7300 Homebrew
-       (SQ6EMM)                         (jeskko)
-           |                                |
-           +---------------+----------------+
-                           |
-                   IC7300-ICAP-Port
-                           |
-             Platform-specific adaptation
-             Native services / ICAP runtime
-                           |
-                +----------+----------+
-                |                     |
-              SKIM              Future applications
+```mermaid
+flowchart TD
+  A[EA5JLJ: SKIM application and decoder source] --> B[IZ0IEN: manifest and source-port builder]
+  C[SQ6EMM: ICAP SDK and service contracts] --> B
+  B --> D[IZ0IEN: IC-7300 compatibility runtime]
+  D --> E[jeskko: Homebrew loader and SDK foundation]
+  F[IZ0IEN: catalog fix, ABI extensions, RTX relocation, decoder policy] --> E
+  E --> G[Icom: native RTX, SD, PCM, UI, FFT and radio functions]
+  H[IZ0IEN: analysis, verification and regression tools] -. verify .-> D
+  H -. verify .-> E
 ```
 
-This diagram represents the intended architecture, not a claim that every service or application is already supported.
+Jeskko supplied the original loader, reserved app memory, RX acquisition, firmware tools and QEMU machine/device models. SQ6EMM supplied ICAP, the SDK and native selector/DECODE integration concepts. Icom supplied the radio firmware and native functionality. This project adapts and extends these foundations; it does not implement a new scheduler, PCM producer or CW decoder.
 
-## Engineering approach
+## Availability, limitations and release status
 
-Development combines cross-platform semantic firmware matching, identification of equivalent native services, reusable runtime components, emulation and regression testing.
+This repository supplies documentation and a reviewed standalone catalog **source patch candidate**. The ICAP runtime, builder, downstream loader and diagnostic sources are not yet distributed here; the porting guide is a preview of the evidenced engineering workflow. No production firmware, proprietary firmware image or general IC-705 `.APP` binary compatibility is offered.
 
-Technical results are classified according to their evidence: static analysis, emulation, physical hardware validation, inference or outstanding verification. Successful emulation is not equivalent to hardware validation.
+MD4 has no ICAP network or TX service implementation; native stock TX remains operational. RTC conversion is wrong on observed hardware, occasional `ICAP_E_IO` is unresolved, native tuning-bar parity is unresolved, and default multichannel SKIM performance is inadequate. Physical rollback, external recovery, exhaustive interlock testing and long-term stability are **NOT TESTED**. Active FPU optimization requires separate validation and is outside this baseline. [Limitations](docs/applications/skim/limitations.md), [outstanding research](docs/research/outstanding-investigations.md).
 
-## Technical findings
+## Acknowledgements
 
-Independent findings identified during development are documented with their evidence and limitations.
+Cristiano expresses his personal appreciation to **Jarkko Vääräniemi (jeskko)** for the outstanding IC-7300 Homebrew infrastructure, reverse-engineering research, SDK and emulation environment; to **Dawid (SQ6EMM)** for the innovative ICAP application ecosystem and his extensive work on Icom custom firmware; and to **Pablo Torres (EA5JLJ)** for his excellent SKIM CW decoder and original IC-705 implementation.
 
-| ID | Finding | Validation |
-|---|---|---|
-| 001 | [Latent Homebrew Catalog Index Truncation](docs/findings/001-homebrew-catalog-index-truncation.md) | Statically verified |
+Their exceptional engineering, willingness to share research and contributions to the amateur radio community made this project possible. IC7300-ICAP-Port intends to build on their achievements, contribute independent findings and improvements, and give back to that community. These thanks imply no endorsement, affiliation or direct collaboration.
 
-Finding 001 concerns a pre-existing Homebrew integration defect identified before ICAP porting. It is independent of SKIM. See also the [static reproduction methodology](docs/findings/001-reproduction.md).
+## Attribution and licensing
 
-## Development status
-
-### First physical hardware milestone — December 12, 2026
-
-The MD4 experimental firmware, based on IC-7300 firmware 1.42,
-has been successfully installed using the native Icom SD card
-firmware updater.
-
-It is currently installed and operational on the developer's
-own physical IC-7300 transceiver.
-
-| Function | Validation |
-|---|---|
-| Native SD firmware installation | Hardware verified |
-| Boot and cold restart | Hardware verified |
-| Native user interface | Hardware verified |
-| RX operation | Hardware verified |
-| TX operation | Hardware verified |
-| Spectrum and waterfall | Hardware verified |
-| Native filters and operating modes | Hardware verified |
-| Homebrew application launch | Hardware verified |
-| SKIM real-world CW decoding | Hardware verified |
-| Single-channel SKIM audio stability | 18 minutes without logged overruns |
-| Native firmware rollback | QEMU verified |
-| Physical firmware rollback | Not tested |
-| External recovery procedure | Not tested on hardware |
-| General ICAP application compatibility | Not established |
-| Long-term operational stability | Under evaluation |
-
-The current implementation represents the first successful
-physical hardware demonstration of this porting architecture.
-
-Further development focuses on decoder performance, reusable
-runtime capabilities and additional application portability.
-
-Successful RX and TX operation does not constitute exhaustive
-validation of every operating condition.
-
-See the [physical hardware validation report](docs/validation/001-first-physical-hardware-validation.md).
-
-No production-ready firmware is currently released.
-
-## Acknowledgements and licensing
-
-This work builds upon the contributions of Jarkko Vääräniemi (jeskko), Dawid SQ6EMM and Pablo Torres (EA5JLJ). Original upstream contributions, copyright notices and applicable licenses are retained.
-
-Original project contributions are licensed under the [MIT License](LICENSE). Third-party components retain their respective licenses; see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
-
-## Disclaimer
-
-This is an independent amateur radio development project, not affiliated with or endorsed by Icom Inc. No proprietary Icom firmware images are distributed through this repository.
-
-See the [full disclaimer](DISCLAIMER.md).
+Original project material is covered by the [MIT license](LICENSE). Upstream components retain their own licenses and notices, and proprietary Icom material is outside that grant. See [Third-Party Notices](THIRD_PARTY_NOTICES.md), [contribution policy](CONTRIBUTING.md) and [disclaimer](DISCLAIMER.md). No absolute historical discovery priority is claimed beyond the inspected record.

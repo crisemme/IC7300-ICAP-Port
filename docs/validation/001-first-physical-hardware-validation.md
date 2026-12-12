@@ -5,7 +5,7 @@
 - Hardware: Icom IC-7300
 - Base firmware: 1.42
 - Experimental baseline: icap-beta1-md4
-- Evidence: Developer-reported physical hardware testing
+- Evidence: HARDWARE VERIFIED — OWNER REPORTED (scoped observations below)
 
 ## Overview
 
@@ -70,9 +70,10 @@ development objective.
 The frozen MD4 baseline was exercised through a QEMU
 regression suite covering 121 checks.
 
-Successful regression runs were obtained. One intermittent
-RTX test failure occurred during an initial run and
-passed on repetition.
+The initial run passed **120/121** checks, including RTX **37/38**.
+An isolated full RTX rerun passed **38/38**. The initial PCM-writer
+sampling failure remains recorded; its cause is not proven.
+See the [emulator regression record](emulator-regression.md).
 
 Emulation results are maintained separately from physical
 hardware observations.

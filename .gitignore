@@ -24,3 +24,6 @@ backups/
 build/
 work/
 __pycache__/
+
+# Reviewed source-only catalog candidate; no general source/binary exception
+!/patches/homebrew/catalog-index/catalog_fix.patch

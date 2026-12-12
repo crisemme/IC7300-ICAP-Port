@@ -5,7 +5,13 @@
 **Publication status:** Technical research  
 **Target:** Icom IC-7300, firmware 1.42  
 **Classification:** CONFIRMED_LATENT_UPSTREAM_BUG  
-**Validation:** STATICALLY_VERIFIED
+**Validation:** STATIC VERIFIED; scoped QEMU VERIFIED (see current status below)
+
+## Current publication status — December 12, 2026
+
+The correction is implemented and included exactly in frozen MD4. The [catalog correction record](../homebrew/catalog-correction.md) documents December 10 chronology, CP3B versus MD4 symbol addresses, the sentinel limitation and incomplete standalone runtime coverage. A [source-only candidate](../../patches/homebrew/catalog-index/README.md) now applies cleanly to the exact pinned upstream base. Physical MD4 boot/application operation is owner reported, but individual catalog flag paths remain without complete physical validation.
+
+The original report and reproduction URL are retained below. Its historical “physical validation not established” refers to this specific defect and correction, not to the subsequent general MD4 radio milestone.
 
 ## Abstract
 

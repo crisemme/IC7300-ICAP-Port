@@ -1,74 +1,27 @@
-# Third-Party Notices and Acknowledgements
+# Third-party notices and acknowledgements
 
-## IC-7300 Homebrew
+Original engineering contributions documented here are by Cristiano Maranci (IZ0IEN) and the project within the inspected record. Attribution does not assert absolute historical priority, upstream endorsement or direct collaboration. See the [personal acknowledgements](README.md#acknowledgements).
 
-- Author: Jarkko Vääräniemi (jeskko)
-- Repository: https://github.com/jeskko/ic7300-homebrew
-- Reference commit:
-  84fb65b457f00bddcf5fb3d044e9f29dad3be48b
-- License: MIT, subject to component-specific exceptions
+| Foundation | Exact pinned reference | Applicable notice and contribution |
+| --- | --- | --- |
+| Jarkko Vääräniemi (jeskko), IC-7300 Homebrew | [84fb65b457f00bddcf5fb3d044e9f29dad3be48b](https://github.com/jeskko/ic7300-homebrew/tree/84fb65b457f00bddcf5fb3d044e9f29dad3be48b) | MIT, Copyright (c) 2026 Jarkko Vääräniemi, with NOTICE exceptions. Loader/SDK, RX/graphics, firmware tools, mapping and emulation groundwork |
+| Dawid SQ6EMM, firmware reference | [1c954fca97da861c015561cf878a70a260610f60](https://github.com/sq6emm/icom-custom-firmware/tree/1c954fca97da861c015561cf878a70a260610f60) | MIT, Copyright (c) 2026 Dawid SQ6EMM; IC-705 1.41E v17 reference, native selector/DECODE and ICAP integration |
+| Dawid SQ6EMM, separate ICAP SDK | [a955722109900952f11ebec508f15b1052498057](https://github.com/sq6emm/icap-sdk/tree/a955722109900952f11ebec508f15b1052498057) | MIT, Copyright (c) 2026 Dawid SQ6EMM; service architecture/header, packer and examples. Individual SDK apps can have different licenses |
+| Pablo Torres EA5JLJ, SKIM | [e30b97bd76c8ac150d632b672700e6f430c4514f](https://github.com/ea5jlj/skim-ic705/tree/e30b97bd76c8ac150d632b672700e6f430c4514f) | MIT, Copyright (c) 2026 Pablo Torres, EA5JLJ. Decoder/DSP, callsign/language processing, dictionary, logging, PCM loop and PSKReporter logic |
+| QEMU contributors | [c3d48b7d1e89604920e5b81b91140c2ad39a1943](https://gitlab.com/qemu-project/qemu/-/tree/c3d48b7d1e89604920e5b81b91140c2ad39a1943), 11.1.1 baseline | QEMU licensing applies; Homebrew NOTICE specifies GPL-2.0-or-later for patches to QEMU and combined QEMU binaries |
 
-This project builds upon the IC-7300 Homebrew
-infrastructure, application loader, SDK and
-emulation environment.
+## Included source candidate
 
-The original LICENSE and NOTICE files define the
-applicable terms for individual components.
+The catalog candidate contains a narrow MIT-licensed delta to two Homebrew files. It retains existing source headers and supplies the full [upstream MIT text](patches/homebrew/catalog-index/UPSTREAM_LICENSE.md) and [NOTICE](patches/homebrew/catalog-index/UPSTREAM_NOTICE.md). The root [MIT license](LICENSE) covers original project material only. No third-party source tree or runtime binary is distributed here.
 
-## Icom Custom Firmware
+## Emulator and future source distributions
 
-- Author: Dawid SQ6EMM
-- Repository: https://github.com/sq6emm/icom-custom-firmware
-- License: MIT
+Homebrew device models are original upstream MIT work; linked QEMU binaries fall under QEMU's GPL terms. The project claims instrumentation, scenarios and local setup changes, not ownership of the machine/device models. Any later binary distribution must include the corresponding license/source obligations. The present repository contains no QEMU binary.
 
-This project adapts the IC-705 ICAP application
-ecosystem to the IC-7300 platform.
+Any future runtime/app source distribution must retain applicable SQ6EMM and EA5JLJ MIT notices, including substantial header/inline material. Individual SDK applications and linked toolchain/runtime components need their own artifact-specific review; this documentation does not relicense them.
 
-## SKIM CW Decoder
+## Icom proprietary material
 
-- Author: Pablo Torres (EA5JLJ)
-- Repository: https://github.com/ea5jlj/skim-ic705
-- Reference commit:
-  e30b97bd76c8ac150d632b672700e6f430c4514f
-- License: MIT
-- Copyright (c) 2026 Pablo Torres, EA5JLJ
+Icom owns native firmware, radio behavior, updater, RTX integration, PCM, FFT and UI functionality. Vendor firmware, extracted assets, EEPROM/flash images and rendered stock UI screenshots are not covered by the project's MIT license. Homebrew NOTICE expressly excludes that material from its MIT grant. No such assets are added in this phase.
 
-SKIM is the first application selected to validate the
-ICAP porting infrastructure on the IC-7300.
-
-The original decoder and its upstream contributions
-remain attributed to EA5JLJ. Platform-specific integration
-and adaptation to the IC-7300 are contributions of
-IC7300-ICAP-Port.
-
-The original copyright and license notices will be
-retained in any distributed derivative source code.
-
-## QEMU
-
-QEMU and applicable modifications retain their
-original GPL licensing requirements.
-
-## Original contributions
-
-The IC7300-ICAP-Port project focuses on:
-
-- Cross-platform application portability
-- Firmware semantic matching tools
-- Platform-specific runtime adaptation
-- Homebrew loader corrections
-- Native audio and spectrum integration
-- Application lifecycle management
-- Technical findings and validation
-
-Original upstream copyright notices and applicable
-license terms will be retained in all distributed
-third-party source files.
-
-## Proprietary firmware
-
-Icom firmware remains the property of its respective
-copyright holders and is not covered by this
-repository's MIT license.
-
-No proprietary firmware images are distributed.
+“Icom” and model names are trademarks of their respective owner. This independent project is not affiliated with or endorsed by Icom. [Disclaimer](DISCLAIMER.md).
