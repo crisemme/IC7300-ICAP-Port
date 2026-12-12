@@ -1,3 +1,17 @@
+> [!WARNING]
+> **Experimental firmware — use entirely at your own risk.**
+>
+> I have personally tested the modified firmware on my own IC-7300, accepting the risk of permanently damaging or bricking my radio.
+>
+> Successful operation on my hardware does not guarantee safe operation on yours.
+>
+> If you decide to modify or flash your radio, you are entirely responsible for the consequences. No warranty, recovery guarantee or technical support is provided.
+>
+> **You are on your own.**
+>
+> — Cristiano Maranci, IZ0IEN
+
+
 # Standalone catalog correction — source-only candidate
 
 The original December 10 standalone catalog correction `catalog_fix.patch` is preserved unchanged. Base: jeskko Homebrew **`84fb65b457f00bddcf5fb3d044e9f29dad3be48b`**. SHA-256: `37de4a817a9ac94709fd8955a097211692a0a868e510ab43ed8d104815336a9a`.
