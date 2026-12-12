@@ -4,9 +4,9 @@ Independent Homebrew engineering, reusable ICAP source porting and native applic
 
 This project extends and audits jeskko's IC-7300 Homebrew infrastructure, maps SQ6EMM's ICAP contracts onto IC-7300 firmware services, and develops cross-model semantic matching and verification tools. **SKIM is the first successful worked application port**, within a platform designed for further source ports.
 
-**Experimental physical milestone — December 12, 2026:** Cristiano reports successful native SD installation of frozen **icap-beta1-md4**, boot, cold restart, native UI, RX, actual TX and real over-the-air SKIM CW decoding. A reduced single-channel configuration ran for 18 minutes without logged audio overruns. Eight-channel throughput is insufficient in MD4. These are **HARDWARE VERIFIED — OWNER REPORTED** observations on one radio; individual feature coverage and recovery remain limited.
+**Experimental physical milestone — December 12, 2026:** Cristiano reports successful native SD installation of the **first hardware-validated experimental baseline** (internal identifier `icap-beta1-md4`, abbreviated MD4 in historical records), boot, cold restart, native UI, RX, actual TX and real over-the-air SKIM CW decoding. A reduced single-channel configuration ran for 18 minutes without logged audio overruns. Eight-channel throughput is insufficient in this baseline. These are **HARDWARE VERIFIED — OWNER REPORTED** observations on one radio; individual feature coverage and recovery remain limited.
 
-**[Developer Guide — Porting IC-705 ICAP applications to the IC-7300](docs/porting/README.md)** · [Documentation index](docs/README.md) · [Frozen MD4 identity](docs/validation/md4-baseline.md) · [Roadmap](ROADMAP.md)
+**[Developer Guide — Porting IC-705 ICAP applications to the IC-7300](docs/porting/README.md)** · [Documentation index](docs/README.md) · [Frozen baseline identity](docs/validation/md4-baseline.md) · [Roadmap](ROADMAP.md)
 
 ## Original Project Contributions
 
@@ -33,7 +33,7 @@ Normalized Ghidra instruction, string, literal and call-graph exports drive exac
 
 ### Application integration
 
-SKIM packaging preserves EA5JLJ's five core translation units. MD4's application-source change is the **live CW pitch patch**; mode lifecycle, DECODE presentation and CW-centered spectrum come from the reusable platform. Both launch routes use the same decoder context. Historical sign adaptation and app-side audio epoch resets belong to the superseded prototype. [SKIM worked port](docs/applications/skim/README.md).
+SKIM packaging preserves EA5JLJ's five core translation units. The SKIM application-source adaptation in this baseline is the **live CW pitch patch**; mode lifecycle, DECODE presentation and CW-centered spectrum come from the reusable platform. Both launch routes use the same decoder context. Historical sign adaptation and app-side audio epoch resets belong to the superseded prototype. [SKIM worked port](docs/applications/skim/README.md).
 
 FUJIKO demonstrates independent Homebrew application work with a synthetic dashboard. Its name comes from Cristiano's **Debian 13 development machine**, where firmware research, reverse engineering, cross-platform development, emulation and validation took place. Debian 13 describes the development journey; it is not established as a mandatory host requirement.
 
@@ -61,7 +61,7 @@ Jeskko supplied the original loader, reserved app memory, RX acquisition, firmwa
 
 This repository supplies documentation and a reviewed standalone catalog **source patch candidate**. The ICAP runtime, builder, downstream loader and diagnostic sources are not yet distributed here; the porting guide is a preview of the evidenced engineering workflow. No production firmware, proprietary firmware image or general IC-705 `.APP` binary compatibility is offered.
 
-MD4 has no ICAP network or TX service implementation; native stock TX remains operational. RTC conversion is wrong on observed hardware, occasional `ICAP_E_IO` is unresolved, native tuning-bar parity is unresolved, and default multichannel SKIM performance is inadequate. Physical rollback, external recovery, exhaustive interlock testing and long-term stability are **NOT TESTED**. Active FPU optimization requires separate validation and is outside this baseline. [Limitations](docs/applications/skim/limitations.md), [outstanding research](docs/research/outstanding-investigations.md).
+The ICAP compatibility runtime in this baseline has no ICAP network or TX service implementation; native stock TX remains operational. RTC conversion is wrong on observed hardware, occasional `ICAP_E_IO` is unresolved, native tuning-bar parity is unresolved, and default multichannel SKIM performance is inadequate. Physical rollback, external recovery, exhaustive interlock testing and long-term stability are **NOT TESTED**. Active FPU optimization requires separate validation and is outside this baseline. [Limitations](docs/applications/skim/limitations.md), [outstanding research](docs/research/outstanding-investigations.md).
 
 ## Acknowledgements
 

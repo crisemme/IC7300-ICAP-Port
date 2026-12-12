@@ -6,6 +6,6 @@ The inherited memory layout is loader `0x20600000`, app region `0x20610000–0x2
 
 The pre-UI MD4 review separately examined boot decompression, RAM placement, ISR changes and RTX relocation. Firmware literal scans and call-site inspection are STATIC VERIFIED controls, but cannot prove absence of all future collisions. A later owner-reported boot supports the exercised paths only.
 
-Residual concerns identified in CP3A include query calling convention, allocation boundaries, absence of an explicit loader `g_read_actual <= want` guard and lack of a hard inherited loader linker ceiling. CP3B corrects none of these. MD4's verifier checks the saved loader fits its window; that check is distinct from a linker guard.
+Residual concerns identified in CP3A include query calling convention, allocation boundaries, absence of an explicit loader `g_read_actual <= want` guard and lack of a hard inherited loader linker ceiling. CP3B corrects none of these. The firmware verification tool in the frozen baseline checks the saved loader fits its window; that check is distinct from a linker guard.
 
 Source evidence: pinned Homebrew `sdk/loader/{loader.c,build.py,loader.ld}`, `sdk/runtime/app.ld`, `sdk/include/hb/abi.h`; CP3A stack and MMU probes. See [memory history](../research/memory-and-addressing.md), [ABI extensions](../architecture/loader-abi.md), and [cache ordering](../findings/003-instruction-cache-ordering.md).

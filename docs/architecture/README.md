@@ -11,4 +11,4 @@ The runtime implements SQ6EMM ICAP contracts on Icom IC-7300 1.42 using jeskko H
 - [Native DECODE and spectrum](native-decode-integration.md).
 - [Developer workflow and manifest](../porting/README.md).
 
-These documents describe frozen MD4. Later diagnostic work is explicitly identified separately.
+These documents describe the first hardware-validated experimental baseline (internal identifier `icap-beta1-md4`, abbreviated MD4 in historical records). The compatibility runtime, downstream loader/SDK and application builder sources are not distributed in this repository. Later diagnostic work is explicitly identified separately.

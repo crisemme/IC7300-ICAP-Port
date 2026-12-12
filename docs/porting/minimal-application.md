@@ -1,6 +1,6 @@
 # Minimal application: upstream HELLO
 
-SQ6EMM's SDK `examples/hello/hello.c` at `a955722109900952f11ebec508f15b1052498057` is the validated minimal source example. MD4's HELLO manifest compiles it unchanged with a 4096-byte task stack. Its actual sequence is:
+SQ6EMM's SDK `examples/hello/hello.c` at `a955722109900952f11ebec508f15b1052498057` is the validated minimal source example. The application builder uses the baseline's HELLO manifest to compile it unchanged with a 4096-byte task stack. Its actual sequence is:
 
 1. Enter `app_main(const struct icap_svc *svc)` and call `icap_use(svc)` first.
 2. Call `icap_clear()` and `icap_print("Hello from ICAP!")`.

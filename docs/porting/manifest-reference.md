@@ -1,6 +1,10 @@
-# Frozen MD4 manifest reference
+<a id="frozen-md4-manifest-reference"></a>
 
-IC-05 / IC-09 / IC-13. This schema is derived from pinned `build_icap_app.py:main/manifest_modes/append_meta`, not its older ABI-v5 docstring. MD4 emits **Homebrew ABI 6**. No FPU configuration field is part of this reference.
+# IC7300-ICAP-Port application manifest reference
+
+This documents the application builder schema in the first hardware-validated experimental baseline (internal identifier `icap-beta1-md4`), not a separate public application standard. The builder and compatibility runtime sources are not distributed here.
+
+IC-05 / IC-09 / IC-13. This schema is derived from pinned `build_icap_app.py:main/manifest_modes/append_meta`, not its older ABI-v5 docstring. The application builder emits **Homebrew ABI 6**. No FPU configuration field is part of this reference.
 
 | Field | Required / default | Implemented effect |
 | --- | --- | --- |
@@ -54,4 +58,4 @@ SKIM decoder declaration, excerpt from the validated manifest:
 
 The SKIM excerpt must be combined with required fields and its six upstream sources; it is not a complete build manifest. Its actual patch declaration uses `root` set to the absolute location of the licensed SKIM source checkout and `file` equal to `skim/skim-pitch-modecfg.patch` relative to the manifest. The patch itself is not distributed in this repository. For example, a user-selected `/path/to/skim-ic705` root is a value to replace, not a project download location.
 
-MD4 copies C/H files from a patch root into `<out>/patched` and applies `patch -p1 --forward --batch`, redirecting corresponding source inputs. That temporary directory is recreated per patch declaration: do not infer general multi-root patch composition. The builder records patch and compiled-input SHA-256 values in `build.json`, emits one mode table for runtime and trailer, and validates header, bounds and CRC-bearing metadata. See [ABI details](../architecture/loader-abi.md).
+The application builder copies C/H files from a patch root into `<out>/patched` and applies `patch -p1 --forward --batch`, redirecting corresponding source inputs. That temporary directory is recreated per patch declaration: do not infer general multi-root patch composition. The builder records patch and compiled-input SHA-256 values in `build.json`, emits one mode table for runtime and trailer, and validates header, bounds and CRC-bearing metadata. See [ABI details](../architecture/loader-abi.md).

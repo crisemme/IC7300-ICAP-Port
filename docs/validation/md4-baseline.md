@@ -1,6 +1,8 @@
 # Frozen MD4 baseline
 
-`icap-beta1-md4`, frozen December 12, 2026 at 11:36; build recorded at 10:33. The implementation reference for this publication is the frozen build and pinned sources, excluding later diagnostics and active FPU work.
+`icap-beta1-md4`, frozen December 12, 2026 at 11:36; build recorded at 10:33. MD4 is an internal engineering milestone identifier, not a manifest format, API or software component. The descriptive public name is **first hardware-validated experimental baseline**; it is not a public firmware release version.
+
+The implementation reference for this publication is the frozen build and pinned sources, excluding later diagnostics and active FPU work.
 
 | Input/component | Pinned identity |
 | --- | --- |

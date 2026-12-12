@@ -8,7 +8,7 @@ IC-05–06 / IC-09 / AM-11. **Homebrew ABI versions** are distinct from SQ6EMM *
 | 5 | Project M1: `spectrum_decoder` and native app window interface |
 | 6 | Project M2/MD4: appended `launch_mode`, validated decoder context |
 
-The MD4 ABI 6 loader accepts v5/v6 applications and rejects earlier incompatible headers. This does not claim that a v5 loader runs every v6 binary or that IC-705 APP binaries load. ABI 4 FUJIKO is a historical separate demo.
+The frozen baseline’s Homebrew ABI 6 loader accepts v5/v6 applications and rejects earlier incompatible headers. This does not claim that a v5 loader runs every v6 binary or that IC-705 APP binaries load. ABI 4 FUJIKO is a historical separate demo.
 
 Native windows borrow the list screen, copy title/lines/actions into loader storage, expose STOP/EXIT and restore stock view. M1 static text and exit/restore were QEMU VERIFIED; live redraw failed in M1 and cooperative slices were slow. Native DECODE became the decoder presentation path in M2. Arbitrary live widget support is not established.
 
