@@ -1,0 +1,13 @@
+{
+  "name": "XKIO",
+  "title": "XKIO",
+  "directory": "C:\\homebrew\\XKIO",
+  "background": false,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 4096,
+  "sources": ["xkio/xkio.c"],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): killed while inside the stock file RPC; checks for late writes into released app memory. Public ICAP API only."
+}

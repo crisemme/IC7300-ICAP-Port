@@ -1,0 +1,47 @@
+{
+  "name": "XQUAD",
+  "title": "XQUAD",
+  "directory": "C:\\homebrew\\XQUAD",
+  "background": true,
+  "stack": 4096,
+  "sources": [
+    "xdec/xdec.c"
+  ],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours, XDEC source): four registered KEEP modes Q1..Q4 (CW/CW-R) for launch_mode/icap_mode tests; public ICAP API only.",
+  "decoder_modes": [
+    {
+      "name": "Q1",
+      "radio_mode": "keep",
+      "rf_compat": [
+        "CW",
+        "CW-R"
+      ]
+    },
+    {
+      "name": "Q2",
+      "radio_mode": "keep",
+      "rf_compat": [
+        "CW",
+        "CW-R"
+      ]
+    },
+    {
+      "name": "Q3",
+      "radio_mode": "keep",
+      "rf_compat": [
+        "CW",
+        "CW-R"
+      ]
+    },
+    {
+      "name": "Q4",
+      "radio_mode": "keep",
+      "rf_compat": [
+        "CW",
+        "CW-R"
+      ]
+    }
+  ]
+}

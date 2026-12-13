@@ -1,0 +1,34 @@
+{
+  "name": "SKIM",
+  "title": "SKIM",
+  "directory": "C:\\homebrew\\SKIM",
+  "background": true,
+  "decoder_mode": "SKIM",
+  "keep_radio_mode": true,
+  "stack": 16384,
+  "sources": [
+    "../../skim/radio/skim.c",
+    "../../skim/src/cwdec.c",
+    "../../skim/src/callsign.c",
+    "../../skim/src/words.c",
+    "../../skim/src/bigram.c",
+    "../../skim/src/pskr.c"
+  ],
+  "defines": [],
+  "include": [],
+  "_note": "SKIM for IC-7300, built from pinned EA5JLJ source with the CW pitch and mode adapter. Release default uses VFPv3-D16.",
+  "rf_compat": [
+    "CW",
+    "CW-R"
+  ],
+  "rf_activate": "CW",
+  "patches": [
+    {
+      "root": "../../skim",
+      "file": "skim/skim-pitch-modecfg.patch"
+    }
+  ],
+  "decoder_title": "SKIM fork",
+  "fpu": "vfpv3-d16",
+  "_attribution": "SKIM CW skimmer: original work by EA5JLJ (MIT), upstream skim-ic705; IC-7300 port and fork by IZ0IEN. Decoding algorithm unmodified (cwdec.c and friends, upstream e30b97b) plus the documented pitch patch."
+}

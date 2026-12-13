@@ -1,0 +1,41 @@
+IC-7300 port of SKIM (upstream ea5jlj/skim-ic705 e30b97b): follow the radio's CW PITCH live.
+The 7300 ICAP runtime adds pitch=<Hz> to @MODECFG; SKIM re-reads it once a second and uses it
+instead of the SKIM.CFG value. Applied by build_icap_app.py to a copy of the source; the upstream
+tree is never modified. Owner decision 2026-12-11 22:15. Candidate for an upstream proposal.
+
+--- a/radio/skim.c	2026-12-11 22:16:33.985894332 +0100
++++ b/radio/skim.c	2026-12-11 22:16:33.985894332 +0100
+@@ -500,6 +500,24 @@
+     logline("# spots: on, as ", call);
+ }
+ 
++/* IC-7300 port (patch skim-pitch-modecfg): follow the radio's CW PITCH live. The 7300 ICAP
++ * runtime adds pitch=<Hz> to @MODECFG (read from the radio's own setting); when present it
++ * replaces the SKIM.CFG value, so station frequencies stay right when the owner turns the pitch
++ * on the radio. Without the field (other firmware) SKIM.CFG stays in charge, as upstream. */
++static void pitch_from_radio(void)
++{
++    char b[96];
++    if (!read_vfile("@MODECFG", b, sizeof b)) return;
++    for (char *p = b; *p; p++)
++        if ((p == b || p[-1] == ' ') && p[0] == 'p' && p[1] == 'i' && p[2] == 't' && p[3] == 'c' &&
++            p[4] == 'h' && p[5] == '=') {
++            int v = 0;
++            for (p += 6; *p >= '0' && *p <= '9'; p++) v = v * 10 + (*p - '0');
++            if (v >= 300 && v <= 900) cfg.pitch = v;
++            return;
++        }
++}
++
+ static void spot_flush(uint32_t now, int last)
+ {
+     if (!ps || !ps->nq) return;
+@@ -1328,7 +1346,7 @@
+                 if (now - ch[k].last_ms <= wait) continue;
+                 if (!s.held || now - ch[k].last_ms > 4u * wait) send_line(k, ch[k].tone);
+             }
+-        if (now - t_rate >= 1000u) { rate = got; got = 0; t_rate = now; spot_flush(now, 0); }
++        if (now - t_rate >= 1000u) { rate = got; got = 0; t_rate = now; spot_flush(now, 0); pitch_from_radio(); }
+         if (now - t_load >= 60000u && audio_n > 0) {
+             if (log_fd >= 0) {          /* "# load: 9% (8 channels), audio lost: 0" */
+                 char m[128], *q = scpy(m, "# load: ");

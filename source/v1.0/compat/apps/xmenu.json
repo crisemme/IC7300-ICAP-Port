@@ -1,0 +1,19 @@
+{
+  "name": "XMENU",
+  "title": "XMENU",
+  "directory": "C:\\homebrew\\XMENU",
+  "background": true,
+  "stack": 4096,
+  "sources": [
+    "xdec/xdec.c"
+  ],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): XDEC source with one KEEP mode WITHOUT RF declarations -> not registered in the MODE cycle (approved KEEP policy), Apps menu only: generic launch, launch_mode 0.",
+  "decoder_modes": [
+    {
+      "name": "XDM",
+      "radio_mode": "keep"
+    }
+  ]
+}

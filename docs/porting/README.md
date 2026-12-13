@@ -1,6 +1,6 @@
 # Developer Guide — Porting IC-705 ICAP applications to the IC-7300
 
-Download the [v1.0 developer source archive](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip) and build [HELLO](#build-from-the-developer-archive) first. It contains the ABI 6 loader, Homebrew SDK, compatibility runtime, manifest builder and pinned ICAP header. Install Arm GNU GCC/binutils, Python 3 and GNU patch. The reference build uses GCC 14.2.1 and binutils 2.44.
+Browse the [v1.0 source tree](../../source/v1.0/SOURCE_TREE.md) or download the [v1.0 developer source archive](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip) and build [HELLO](#build-from-the-developer-archive) first. It contains the ABI 6 loader, Homebrew SDK, compatibility runtime, manifest builder and pinned ICAP header. Install Arm GNU GCC/binutils, Python 3 and GNU patch. The reference build uses GCC 14.2.1 and binutils 2.44.
 
 ## Quickstart
 
@@ -16,6 +16,8 @@ Download the [v1.0 developer source archive](https://github.com/crisemme/IC7300-
 10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Plan app-specific checks using the [recorded regression scenarios](../validation/emulator-regression.md). The project harness remains unpublished. QEMU cannot establish hardware cache behavior or throughput.
 
 ## Build from the developer archive
+
+Run these commands from the extracted archive or from `source/v1.0` in the Git checkout.
 
 ```sh
 python3 compat/build_icap_app.py compat/apps/hello.json --out build/hello

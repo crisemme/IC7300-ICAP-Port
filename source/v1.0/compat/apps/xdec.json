@@ -1,0 +1,27 @@
+{
+  "name": "XDEC",
+  "title": "XDEC",
+  "directory": "C:\\homebrew\\XDEC",
+  "background": true,
+  "stack": 4096,
+  "sources": [
+    "xdec/xdec.c"
+  ],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): native DECODE text path (queue, framing, HOLD) and two registered modes; public ICAP API only.",
+  "decoder_modes": [
+    {
+      "name": "XDA",
+      "radio_mode": "keep",
+      "rf_compat": [
+        "CW",
+        "CW-R"
+      ]
+    },
+    {
+      "name": "XDB",
+      "radio_mode": "usbd"
+    }
+  ]
+}

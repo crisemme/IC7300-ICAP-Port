@@ -1,0 +1,13 @@
+{
+  "name": "XFIO",
+  "title": "XFIO",
+  "directory": "C:\\homebrew\\XFIO",
+  "background": true,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 4096,
+  "sources": ["xfio/fio.c"],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): file-service concurrency (RTX app task vs UI-thread SD traffic), public ICAP API only."
+}

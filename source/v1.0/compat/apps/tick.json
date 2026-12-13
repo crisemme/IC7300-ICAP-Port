@@ -1,0 +1,13 @@
+{
+  "name": "TICK",
+  "title": "TICK",
+  "directory": "C:\\homebrew\\TICK",
+  "background": false,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 4096,
+  "sources": ["tick/tick.c"],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): RTC-independent window refresh test, public ICAP API only."
+}

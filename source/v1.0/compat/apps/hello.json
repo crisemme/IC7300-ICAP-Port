@@ -1,0 +1,13 @@
+{
+  "name": "HELLO",
+  "title": "HELLO",
+  "directory": "C:\\homebrew\\HELLO",
+  "background": false,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 4096,
+  "sources": ["../upstream-sdk/examples/hello/hello.c"],
+  "defines": [],
+  "include": [],
+  "_note": "Settings from upstream-sdk/examples/hello/build.sh: --name HELLO --models 3 --stack 4096 --abi 3. Source unchanged."
+}
