@@ -5,6 +5,10 @@
 
 *Hardware-accelerated SKIM CW decoding running natively on my physical Icom IC-7300.*
 
+## Video demonstration
+
+[Watch IC7300-ICAP-Port running on real hardware (YouTube)](https://youtube.com/shorts/dptj0tx54hg)
+
 ## Choose your path
 
 IC7300-ICAP-Port v1.0 is the single official project release. The GitHub release page and ZIP download links will become active at publication.
