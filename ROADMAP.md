@@ -1,6 +1,20 @@
 # Roadmap
 
-These are areas for further work, not release dates or commitments.
+## Engineering publication
+
+E0–E4 are complete. The [v1.0 release](https://github.com/crisemme/IC7300-ICAP-Port/releases/tag/v1.0) is the frozen firmware baseline.
+
+| Phase | Published material |
+| --- | --- |
+| E0 | v1.0 release assets and consolidated documentation |
+| E1 | [Browsable v1.0 implementation](source/v1.0/SOURCE_TREE.md) |
+| E2A and E2B | [Firmware verification, diagnostics and historical engineering tools](tools/README.md) |
+| E3 | [Pinned QEMU environment and regression harness](tools/emulator/README.md) |
+| E4 | [Standalone fwmatch v0.1.0](https://github.com/crisemme/fwmatch/releases/tag/v0.1.0) |
+
+## Further work
+
+The following investigations have no scheduled release dates.
 
 | Workstream | Next evidence or engineering need |
 | --- | --- |

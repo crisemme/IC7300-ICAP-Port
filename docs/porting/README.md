@@ -13,7 +13,7 @@ Browse the [v1.0 source tree](../../source/v1.0/SOURCE_TREE.md) or download the 
 7. Use `build_icap_app.py MANIFEST --out DIR` with `ICAP_SDK` pointing to the project Homebrew SDK. It compiles app, compatibility runtime and SDK together into a BIN.
 8. Check `build.json`, input/patch/output hashes, ABI 6 and HB01 header, image bounds and trailer validation. Do not equate build success with service compatibility.
 9. Stage `<NAME>.BIN` under `homebrew/` on a separate test card/image. Create the manifest's app directory and supply licensed configuration/data files there. SKIM needs upstream SKIM.CFG and SKIMDICT.BIN under `homebrew/SKIM/`.
-10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Plan app-specific checks using the [recorded regression scenarios](../validation/emulator-regression.md). The project harness remains unpublished. QEMU cannot establish hardware cache behavior or throughput.
+10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Plan app-specific checks using the [recorded regression scenarios](../validation/emulator-regression.md). The [project harness](../../tools/emulator/README.md) documents how to run those scenarios with local inputs. QEMU cannot establish hardware cache behavior or throughput.
 
 ## Build from the developer archive
 

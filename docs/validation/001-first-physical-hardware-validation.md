@@ -68,16 +68,14 @@ eight-channel decoding with no observed audio loss in those tests.
 
 ## Previous emulation validation
 
-The initial software floating-point baseline was exercised through a QEMU
-regression suite covering 121 checks.
+During MD4 development, one PCM-writer sampling check failed because two
+consecutive observations returned the same value. Sampling aliasing was
+suspected but could not be established conclusively. An isolated rerun passed
+all 38 RTX checks.
 
-The initial run passed **120/121** checks, including RTX **37/38**.
-An isolated full RTX rerun passed **38/38**. The initial PCM-writer
-sampling failure remains recorded; its cause is not proven.
-See the [emulator regression record](emulator-regression.md).
-
-Emulation results are maintained separately from physical
-hardware observations.
+The final v1.0 implementation also passed all 38 RTX checks, including the
+same PCM-writer probe. The historical observation is retained for research
+transparency and is not classified as an outstanding v1.0 issue.
 
 ## Outstanding validation
 
