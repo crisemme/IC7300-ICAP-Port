@@ -1,5 +1,7 @@
 # Cross-model firmware semantic matching
 
+The independent [local comparison and table tools](../../tools/firmware-analysis/E2B_README.md) and [historical Ghidra analysis scripts](../../tools/firmware-analysis/ghidra/README.md) support individual parts of the research. The matcher, its exporters and the corpus remain unpublished.
+
 Project matcher revision `7480591faa457eea31a47015aaabcd7604784148` combines original normalization/export/matching with upstream single-model maps and ARM/Thumb tools as seeds. SQ6EMM's working IC-705 service architecture supplies the contract being analyzed; Icom owns native implementations.
 
 Ghidra `FwSeed.java` seeds ARM/Thumb functions, then `FwSigExport.java` exports normalized instructions, strings, literals and call relationships. Corpus imports use consistent ARM:LE:32:v7 coordinates (body base `0x20005000`). Exact fingerprints and heuristic mnemonic/string/call-graph/call-position/n-gram evidence propose function pairs. Instruction alignment votes on data addresses, including literal pools; resolution distinguishes function, code offset, data, fuzzy and unresolved addresses.

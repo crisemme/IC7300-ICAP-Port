@@ -9,4 +9,4 @@ Original project tooling complements inherited Homebrew and SQ6EMM tools:
 
 The [v1.0 developer ZIP](../porting/README.md) contains the loader, SDK, runtime, application builder, examples and SKIM port. The [same release implementation](../../source/v1.0/SOURCE_TREE.md) and [standalone catalog patch](../../patches/homebrew/catalog-index/README.md) are browsable in Git.
 
-The [engineering source index](../../tools/README.md) links to the standalone verifier, SKDIAG, XFPU, the historical Checkpoint 5B checker and synthetic tests. The original matcher, catalog and updater controllers, full emulator regression harness and pinned QEMU reproduction recipe remain unpublished. Firmware corpora stay local.
+The [engineering source index](../../tools/README.md) links to the verifiers, diagnostics, historical static catalog audit, firmware-analysis tools and synthetic tests. The matcher and its corpus, dynamic catalog and updater controllers, full emulator regression harness and pinned QEMU reproduction recipe remain unpublished. Firmware corpora stay local.

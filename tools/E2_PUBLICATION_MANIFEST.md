@@ -1,6 +1,6 @@
-# E2 engineering tooling publication manifest
+# E2A engineering tooling publication manifest
 
-This inventory describes the proposed source publication. The frozen [v1.0 implementation](../source/v1.0/SOURCE_TREE.md) remains the dependency baseline. E2 tools are companion sources and include one separately labeled historical checker. They are outside the firmware and release ZIP contents.
+This inventory records the E2A source publication. See the [E2B manifest](E2B_PUBLICATION_MANIFEST.md) for subsequent additions and current deferred scope. The frozen [v1.0 implementation](../source/v1.0/SOURCE_TREE.md) remains the dependency baseline. E2 tools are companion sources and include one separately labeled historical checker. They are outside the firmware and release ZIP contents.
 
 ## Original code to include
 

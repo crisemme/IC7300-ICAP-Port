@@ -6,5 +6,9 @@
 | [SKDIAG and XFPU](diagnostics/README.md) | Inspect source for the throughput and floating-point diagnostic applications. |
 | [Checkpoint 5B checker](firmware-analysis/README.md) | Inspect the ELF/BIN of the historical ABI 4 software-floating-point SKIM port. |
 | [Synthetic verifier tests](../tests/tooling/test_verify_loader.py) | Exercise branch decoding without firmware inputs. |
+| [Historical stock and patcher QA tools](verification/E2B_README.md) | Verify local extraction evidence and inspect the v1.0 rejection cases. |
+| [Checkpoint 3A static catalog audit](catalog/README.md) | Inspect catalog records with historical local inputs. |
+| [Local firmware-analysis companions](firmware-analysis/E2B_README.md) and [historical Ghidra scripts](firmware-analysis/ghidra/README.md) | Compare selected ranges and inspect locally generated service and baseline evidence. |
+| [Synthetic E2B tests](../tests/tooling/test_e2b_synthetic.py) | Exercise comparison, table and preflight logic without vendor inputs. |
 
-The [E2 publication manifest](E2_PUBLICATION_MANIFEST.md) records origins, licensing, packaging changes, tests and deferred components. The [research tooling index](../docs/tooling/README.md) links to the original findings and evidence.
+The [E2B publication manifest](E2B_PUBLICATION_MANIFEST.md) records the historical source snapshots and new validation. The [E2A publication manifest](E2_PUBLICATION_MANIFEST.md) records origins, licensing, packaging changes, tests and deferred components. The [research tooling index](../docs/tooling/README.md) links to the original findings and evidence.

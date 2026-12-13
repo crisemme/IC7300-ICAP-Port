@@ -1,3 +1,4 @@
 *
 !/.gitignore
 !/test_verify_loader.py
+!/test_e2b_synthetic.py

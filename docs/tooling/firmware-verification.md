@@ -13,6 +13,8 @@ Frozen verifier `scripts/verify_loader.py` records passing software floating-poi
 
 For v1.0, release preparation used a staged copy of the verifier. On the [identified release artifacts](../validation/release-identity.md), it confirmed 11 call sites, the RTX relocation, three handler pointers, 136 changed bytes in the original body span and the appended 14,792-byte loader. The [standalone loader verifier](../../tools/verification/README.md) preserves those checks and uses the published Homebrew parser. The developer archive supplies the build inputs and reference hashes.
 
+The [historical stock checker and v1.0 patcher QA source](../../tools/verification/E2B_README.md) use locally supplied inputs. The eight original patcher rejection cases remain historical evidence. E2B tested QA argument and scratch validation without invoking the generator.
+
 The [historical Checkpoint 5B application checker](../../tools/firmware-analysis/README.md) covers a different, earlier ABI 4 application build.
 
 The pre-UI audit independently inspected decompression, RAM use, ISR and RTX paths. Literal scans cannot prove absence of all aliases or future allocations. Passing static checks does not prove cache correctness, recovery or RF behavior. Corrupted input rejection is a distinct QEMU negative control. [Finding 008](../findings/008-firmware-preflight.md), [baseline identity](../validation/software-floating-point-baseline.md).
