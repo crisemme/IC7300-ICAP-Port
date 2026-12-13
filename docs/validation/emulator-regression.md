@@ -14,6 +14,6 @@ Project fixtures build on jeskko's existing machine models, audio stimulus, SDK 
 | Legacy app and rejected launch | 5/5 |
 | DECODE clear-generation wrap | 11/11 |
 
-Release preparation repeated MODE (20/20), DECODE UI (9/9), forced termination during I/O (9/9), and synthetic CW from the SD files shipped in the end-user archive (1/1). Additional time-bounded VFP and native lifecycle checks confirmed portions of the frozen results. Spectrum sampling varied between stock-only windows in the emulator.
+Release preparation repeated MODE (20/20), DECODE UI (9/9), forced termination during I/O (9/9), and synthetic CW from the SD files in the staged v1.0 end-user archive (1/1). Additional time-bounded VFP and native lifecycle checks confirmed portions of the frozen results. Spectrum sampling varied between stock-only windows in the emulator.
 
 The [historical software artifact record](software-floating-point-baseline.md) retains the earlier test context. Emulator coverage addresses the exercised control paths. Real cache and SD timing, physical recovery and radio throughput require hardware evidence.

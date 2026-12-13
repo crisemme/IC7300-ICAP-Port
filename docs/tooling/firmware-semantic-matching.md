@@ -4,7 +4,9 @@ Project matcher revision `7480591faa457eea31a47015aaabcd7604784148` combines ori
 
 Ghidra `FwSeed.java` seeds ARM/Thumb functions, then `FwSigExport.java` exports normalized instructions, strings, literals and call relationships. Corpus imports use consistent ARM:LE:32:v7 coordinates (body base `0x20005000`). Exact fingerprints and heuristic mnemonic/string/call-graph/call-position/n-gram evidence propose function pairs. Instruction alignment votes on data addresses, including literal pools; resolution distinguishes function, code offset, data, fuzzy and unresolved addresses.
 
-`functions.tsv` records method/confidence, `data.tsv` records votes, `resolve.tsv` requested resolutions, and truth/summary outputs record regression results. Confidence is not calibrated probability; method and disassembly matter. Training anchors and regression anchors are disjoint, checked at startup. The recorded later result is **14/14 hand-checked regression pairs**, after an earlier 7/7 snapshot. These are STATIC VERIFIED corpus results, not proof of arbitrary firmware coverage.
+`functions.tsv` records method/confidence, `data.tsv` records votes, `resolve.tsv` requested resolutions, and truth/summary outputs record regression results. Confidence is not calibrated probability; method and disassembly matter. The CLI checks for overlapping source addresses between training and regression.
+
+The early corpus gave 7/7. The December 11 M2 handoff records **14/14** at `ba25adf82abb435cebc3326626170b9151a1e502` with one training anchor. Revision `7480591faa457eea31a47015aaabcd7604784148` added two manually verified RTTY/setmode rows without changing the matcher. A later audit using the existing IC-705 1.41E → IC-7300 1.42 signature databases returned **15 correct, zero wrong and one unresolved** across 16 held-out rows. The unresolved RTTY key handler still gave exit 0 because the CLI fails only on wrong pairs. These are corpus-specific results. The matcher is a research tool outside the v1.0 firmware build.
 
 The existing tool's invocation shape is:
 

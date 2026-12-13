@@ -78,6 +78,10 @@ Fewer channels reduce the number of signals that SKIM can decode at once. A smal
 
 Keep the shipped values for initial use. Keep `spot=0`. Changing `cwr` to `1` reverses the frequency offset. A change to **CW-R** does not change `cwr` automatically.
 
+### Suggested SKIM configuration
+
+[Download Cristiano’s suggested SKIM.CFG](../applications/skim/SKIM.CFG), tuned on his IC-7300. This optional file differs from the v1.0 release default listed above. To try it, turn off the radio, back up `homebrew/SKIM/SKIM.CFG` on the SD card, and replace it with the downloaded file using the same name.
+
 ### 10.1 Change a setting on your SD card
 
 1. Stop SKIM.

@@ -11,4 +11,6 @@ Jeskko already supplied extraction, LZSS/container tools, repacking, regenerated
 
 Frozen verifier `scripts/verify_loader.py` records passing software floating-point baseline checks in the audit. It checks ten active-TCB literals and three pool literals, two configuration changes and no residual old table/pool literals. There are 136 changed bytes in the original body span, plus padding/loader/container effects. Counts and allowlists cannot be reused blindly for another firmware.
 
+For v1.0, release preparation used a separate staged revision of the verifier. On the [identified release artifacts](../validation/release-identity.md), it confirmed 11 call sites, the RTX relocation, three handler pointers, 136 changed bytes in the original body span and the appended 14,792-byte loader. The standalone verifier source remains unpublished. The developer archive supplies the build inputs and reference hashes.
+
 The pre-UI audit independently inspected decompression, RAM use, ISR and RTX paths. Literal scans cannot prove absence of all aliases or future allocations. Passing static checks does not prove cache correctness, recovery or RF behavior. Corrupted input rejection is a distinct QEMU negative control. [Finding 008](../findings/008-firmware-preflight.md), [baseline identity](../validation/software-floating-point-baseline.md).

@@ -2,7 +2,7 @@
 
 # IC7300-ICAP-Port application manifest reference
 
-This is the v1.0 manifest schema for the [developer source archive](../../README.md#developers-and-researchers--explore-and-build).
+This is the v1.0 manifest schema for the [developer source archive](README.md#build-from-the-developer-archive).
 
 The builder emits **Homebrew ABI 6** and metadata version 2 or 3.
 

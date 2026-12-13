@@ -1,6 +1,6 @@
 # Service compatibility reference
 
-Frozen runtime `be99496a07555744722bbfa554a2a2fb63ca51f1`, original SQ6EMM `struct icap_svc` / SDK ABI 3. S = supported in the exercised implementation, P = partial, U = unsupported. STATIC VERIFIED means source binding verified; QEMU evidence covers exercised paths, not every input. Hardware coverage is only the scoped [owner milestone](../validation/001-first-physical-hardware-validation.md).
+v1.0 runtime `a7c1b1044e7c115b2f935fa79dfe4ac8fec5b516`, original SQ6EMM `struct icap_svc` / SDK ABI 3. S = supported in the exercised implementation, P = partial, U = unsupported. STATIC VERIFIED means source binding verified; QEMU evidence covers exercised paths, not every input. Hardware coverage is only the scoped [v1.0 owner observations](../validation/hardware-vfp-benchmark.md#release-build).
 
 | Original interface/capability | IC-7300 implementation and status | Differences / required app adaptation | Evidence |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Frozen runtime `be99496a07555744722bbfa554a2a2fb63ca51f1`, original SQ6EMM `stru
 | `sleep_ms`, `yield`, `tick_ms` | S: stock RTX delay and HB milliseconds | App priority below stock tasks; yield does not render UI | STATIC VERIFIED; TICK/WORK QEMU |
 | `should_stop`, `task_id` | S: supervisor stop flag and actual RTX task ID | Poll STOP frequently; release owned resources; forced teardown has I/O gate | RTX/kill_io QEMU |
 | `radio_state` | P: 1.42 state/frequency readers | Native modes mapped to ICAP classes; no general RF parity | STATIC VERIFIED; mode/SKIM QEMU |
-| `f_open`, `f_read`, `f_write`, `f_close`, `remove` | P: stock SD RPC, four descriptors, restricted leaf names | 8.3 names; no arbitrary subpaths; write truncates; root/radio/app prefixes | XFIO and kill_io QEMU; unresolved occasional I/O error |
+| `f_open`, `f_read`, `f_write`, `f_close`, `remove` | P: stock SD RPC, four descriptors, restricted leaf names | 8.3 names; no arbitrary subpaths; write truncates; root/radio/app prefixes | XFIO and kill_io QEMU; occasional I/O error reported on earlier builds |
 | `audio_read`, `audio_rate` | S: stateful 12→8 kHz bridge, rate 8000 | Handle empty reads, overruns and stream resets; no timing equivalence to 705 | Synthetic CW QEMU; physical multichannel decoding; see hardware benchmark |
 | `decode_out` | P: native queued text / HOLD | Decoder context required; queue can drop output; native tuning bar unresolved | decode_ui 9/9 QEMU |
 | `popup` | P: native UI callback | Runs via UI thread, not direct app rendering | STATIC VERIFIED, native-window QEMU |

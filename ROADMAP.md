@@ -4,7 +4,7 @@ These are areas for further work, not release dates or commitments.
 
 | Workstream | Next evidence or engineering need |
 | --- | --- |
-| Independent Homebrew corrections | Complete catalog runtime matrix; review cache-ordering correction separately from the v1.0 baseline |
+| Independent Homebrew corrections | Complete catalog runtime matrix; validate the v1.0 cache-ordering correction under physical reload stress |
 | Outstanding Homebrew research | Real bus/L2 routing, conditional framebuffer coherency, loader query/read/allocation concerns |
 | ICAP runtime | Exercise SD fault and lifecycle stress, improve native UI parity and service capability reporting |
 | Additional applications | Inventory required services and source licenses; use manifest workflow and per-app evidence records |

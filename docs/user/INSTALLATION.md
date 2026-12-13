@@ -21,7 +21,7 @@ If the model or version differs, stop. For a radio with unknown or modified firm
 | --- | --- |
 | Computer | Use Windows with PowerShell or Linux with a terminal. |
 | Python | Use Python 3.10 or later with its standard library. |
-| Project archive | Use `IC7300-ICAP-Port-v1.0.zip` from [GitHub Releases](https://github.com/crisemme/IC7300-ICAP-Port/releases). |
+| Project archive | Download [IC7300-ICAP-Port-v1.0.zip](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0.zip). |
 | Original firmware | Download and extract `7300_142.dat` from [Icom firmware 1.42](https://www.icomjapan.com/support/firmware_driver/4102/). |
 | SD card | Use an SD card up to 2 GB or an SDHC card up to 32 GB. |
 | Card reader | Use a computer with a compatible SD card reader. |

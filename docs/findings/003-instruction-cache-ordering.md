@@ -2,6 +2,10 @@
 
 Classification: Static ordering finding; HB-05.
 
+## v1.0 resolution
+
+Loader commit `826c9c8` introduced separate range clean and invalidate loops with an intervening DSB. The v1.0 loader at `4a20022f5285a6cdb3028c73889b9750653b1c15` retains that order, followed by branch predictor invalidation, DSB and ISB. The implementation is verified in the final source. Physical cache stress and a causal hardware failure remain unverified. Conditional outer-cache and framebuffer work is tracked in [Finding 004](004-framebuffer-coherency.md).
+
 ## Scope
 
 Inherited loader `cache_sync`, present unchanged in software floating-point baseline.
@@ -24,7 +28,7 @@ Proposed only: separate clean/invalidate loops with intermediate DSB; not applie
 
 ## Validation status
 
-STATIC VERIFIED sequence; corrected implementation and causal hardware failure are NOT TESTED.
+At the software-baseline checkpoint, source and ELF verified the inherited sequence. The proposed correction had yet to be implemented or tested.
 
 ## Remaining limitations
 
@@ -32,4 +36,4 @@ QEMU has no real cache contents. App-start failure causation and reload stress r
 
 ## Upstream attribution
 
-Jeskko owns the inherited routine; project contribution is the scoped analysis/proposal, not a proven physical fix.
+Jeskko supplied the inherited routine. The project contributed the scoped analysis and v1.0 ordering change.

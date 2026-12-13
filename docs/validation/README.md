@@ -12,6 +12,7 @@ Evidence labels apply to a stated assertion and scope, not an entire component i
 
 Older documents retain historical labels such as STATICALLY_VERIFIED and PASS; interpret their scope through this table and their original context. A successful boot is not per-feature validation.
 
+- [v1.0 source and artifact identities](release-identity.md)
 - [v1.0 verification and emulator regression](emulator-regression.md)
 - [v1.0 native update and rollback](native-update-and-rollback.md)
 - [Physical hardware VFP benchmarks by build](hardware-vfp-benchmark.md)

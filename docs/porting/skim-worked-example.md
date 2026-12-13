@@ -1,6 +1,6 @@
 # Worked source port: SKIM
 
-The pinned original is EA5JLJ SKIM `e30b97bd76c8ac150d632b672700e6f430c4514f`, originally integrated with SQ6EMM's ICAP ecosystem. The SKIM application manifest in the frozen baseline compiles `radio/skim.c` and `src/{cwdec,callsign,words,bigram,pskr}.c` with the reusable runtime. Those five core translation units match the upstream source byte for byte.
+The pinned original is EA5JLJ SKIM `e30b97bd76c8ac150d632b672700e6f430c4514f`, originally integrated with SQ6EMM's ICAP ecosystem. The SKIM application manifest in v1.0 compiles `radio/skim.c` and `src/{cwdec,callsign,words,bigram,pskr}.c` with the reusable runtime. Those five core translation units match the upstream source byte for byte.
 
 The builder stages upstream source in a temporary directory, applies **only the live pitch patch** to `radio/skim.c`, and links the app against the adapter. The patch polls decoder-only `@MODECFG` roughly once a second, accepts `pitch` in 300–900 Hz and retains configuration fallback if absent. Original station frequency calculations remain upstream logic.
 

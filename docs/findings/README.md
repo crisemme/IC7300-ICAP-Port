@@ -6,7 +6,7 @@ Finding numbers are stable; reproduction documents do not consume new numbers. D
 | --- | --- | --- |
 | [001](001-homebrew-catalog-index-truncation.md) | Catalog flags index truncation | Implemented correction, static proof, bounded QEMU coverage; [preserved reproduction](001-reproduction.md) |
 | [002](002-pcm-producer-comparison.md) | Comparative PCM producer analysis | Research and bridge architecture |
-| [003](003-instruction-cache-ordering.md) | Instruction/data cache ordering | Static finding; correction proposed |
+| [003](003-instruction-cache-ordering.md) | Instruction/data cache ordering | Static finding; ordering correction included in v1.0 |
 | [004](004-framebuffer-coherency.md) | Conditional framebuffer coherency | Conditional research; correction proposed |
 | [005](005-sd-dma-loading.md) | SD DMA app-loading routing | Measured QEMU observation |
 | [006](006-native-updater-rollback.md) | Native update and rollback | Independent validation of existing mechanism |

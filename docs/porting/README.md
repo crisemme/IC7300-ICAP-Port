@@ -1,6 +1,6 @@
 # Developer Guide — Porting IC-705 ICAP applications to the IC-7300
 
-Use the v1.0 developer source archive described in the [release overview](../../README.md#developers-and-researchers--explore-and-build). It contains the ABI 6 loader, Homebrew SDK, compatibility runtime, manifest builder and pinned ICAP header. Install Arm GNU GCC/binutils, Python 3 and GNU patch. The reference build uses GCC 14.2.1 and binutils 2.44.
+Download the [v1.0 developer source archive](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip) and build [HELLO](#build-from-the-developer-archive) first. It contains the ABI 6 loader, Homebrew SDK, compatibility runtime, manifest builder and pinned ICAP header. Install Arm GNU GCC/binutils, Python 3 and GNU patch. The reference build uses GCC 14.2.1 and binutils 2.44.
 
 ## Quickstart
 
@@ -13,7 +13,7 @@ Use the v1.0 developer source archive described in the [release overview](../../
 7. Use `build_icap_app.py MANIFEST --out DIR` with `ICAP_SDK` pointing to the project Homebrew SDK. It compiles app, compatibility runtime and SDK together into a BIN.
 8. Check `build.json`, input/patch/output hashes, ABI 6 and HB01 header, image bounds and trailer validation. Do not equate build success with service compatibility.
 9. Stage `<NAME>.BIN` under `homebrew/` on a separate test card/image. Create the manifest's app directory and supply licensed configuration/data files there. SKIM needs upstream SKIM.CFG and SKIMDICT.BIN under `homebrew/SKIM/`.
-10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Use the existing regression scenarios and app-specific checks. QEMU cannot establish hardware cache behavior or throughput.
+10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Plan app-specific checks using the [recorded regression scenarios](../validation/emulator-regression.md). The project harness remains unpublished. QEMU cannot establish hardware cache behavior or throughput.
 
 ## Build from the developer archive
 
@@ -22,6 +22,6 @@ python3 compat/build_icap_app.py compat/apps/hello.json --out build/hello
 python3 compat/build_icap_app.py compat/apps/skim.json --out build/skim
 ```
 
-The builder uses the packaged Homebrew SDK by default. Relative source, include and patch paths resolve beside the manifest. Set `ICAP_SDK` to select an alternate SDK for development. Run the existing emulator scenarios where available with a separately prepared QEMU and vendor fixtures.
+The builder uses the packaged Homebrew SDK by default. Relative source, include and patch paths resolve beside the manifest. Set `ICAP_SDK` to select an alternate SDK for development. For QEMU validation, see the [emulator setup and tooling status](../tooling/qemu-test-infrastructure.md).
 
 Continue with [manifest reference](manifest-reference.md), [minimal HELLO example](minimal-application.md), and [SKIM worked example](skim-worked-example.md).

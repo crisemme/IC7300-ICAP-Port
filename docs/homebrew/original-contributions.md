@@ -8,7 +8,7 @@ Attribution: Cristiano Maranci (IZ0IEN) and the project for the evidenced deltas
 | HB-02 | Targeted correction implemented December 10, included exactly in software floating-point baseline; bounded QEMU coverage | [Catalog correction](catalog-correction.md) |
 | HB-03 | Static reproducer, branch assertions, independent decoding and bounded GDB/QMP controllers | [Diagnostics](../tooling/diagnostics.md) |
 | HB-04 | ABI, stack, memory and pre-UI audit; unresolved protocol risks retained | [Loader audit](loader-architecture.md) |
-| HB-05 | Missing intermediate cache ordering barrier; correction proposed, absent from software floating-point baseline | [Finding 003](../findings/003-instruction-cache-ordering.md) |
+| HB-05 | Missing intermediate cache ordering barrier in the software baseline; implemented in v1.0 | [Finding 003](../findings/003-instruction-cache-ordering.md) |
 | HB-06 | Conditional outer-cache framebuffer coherency research; physical effect unproved | [Finding 004](../findings/004-framebuffer-coherency.md) |
 | HB-07 | Measured SD DMA routing during application loading; CPU copy into app RAM | [Finding 005](../findings/005-sd-dma-loading.md) |
 | HB-08 | Exact software floating-point baseline native update from either starting slot and corrupt-input negative control | [Updater validation](../validation/native-update-and-rollback.md) |

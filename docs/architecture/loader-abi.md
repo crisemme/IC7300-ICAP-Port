@@ -8,7 +8,7 @@
 | 5 | Project native windows: `spectrum_decoder` and native app window interface |
 | 6 | Project decoder integration: appended `launch_mode`, validated decoder context |
 
-The frozen baseline’s Homebrew ABI 6 loader accepts v5/v6 applications and rejects earlier incompatible headers. This does not claim that a v5 loader runs every v6 binary or that IC-705 APP binaries load. ABI 4 FUJIKO is a historical separate demo.
+The v1.0 Homebrew ABI 6 loader accepts v5/v6 applications and rejects earlier incompatible headers. This does not claim that a v5 loader runs every v6 binary or that IC-705 APP binaries load. ABI 4 FUJIKO is a historical separate demo.
 
 Native windows borrow the list screen, copy title/lines/actions into loader storage, expose STOP/EXIT and restore stock view. Native-window static text and exit/restore were QEMU VERIFIED; live redraw failed in the cooperative implementation and cooperative slices were slow. Native DECODE became the decoder presentation path with background execution. Arbitrary live widget support is not established.
 

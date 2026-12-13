@@ -1,17 +1,18 @@
 # Documentation
 
-Start with the [project overview](../README.md), [user manual](user/README.md) or [developer porting guide](porting/README.md).
+- [Install and operate](user/README.md) — safety, firmware generation, installation, SKIM and troubleshooting.
+- [Build and port applications](porting/README.md) — developer download, HELLO quickstart, manifest and supported services.
+- [Research the firmware](TECHNICAL_READING_GUIDE.md) — a guided path through the engineering and evidence.
 
-| Section | Purpose |
+## Reference
+
+| Section | Contents |
 | --- | --- |
-| [Homebrew](homebrew/README.md) | Independent correction, loader audit and standalone engineering |
-| [Architecture](architecture/README.md) | Reusable ICAP runtime and native integration |
-| [Porting](porting/README.md) | Source build, service compatibility and manifest schema |
-| [Applications](applications/README.md) | SKIM worked port and FUJIKO demonstration |
-| [Findings](findings/README.md) | Stable, scoped defects and experimental observations |
-| [Validation](validation/README.md) | Evidence classes, historical software artifact identities and physical VFP benchmarks and test boundaries |
-| [Tooling](tooling/README.md) | Matching, verification, diagnostics and emulator fixtures |
-| [Research](research/README.md) | Historical alternatives, addressing and open investigations |
-| [Patch candidates](../patches/README.md) | Isolated source changes prepared for review |
+| [Architecture](architecture/README.md) | Runtime, loader ABI, scheduler, SD I/O, audio, MODE, DECODE and VFP |
+| [Applications](applications/README.md) | SKIM source port, FUJIKO and validation fixtures |
+| [Homebrew](homebrew/README.md) and [patches](../patches/README.md) | Independent catalog correction, loader audit and standalone source candidate |
+| [Findings](findings/README.md) and [tooling](tooling/README.md) | Technical findings, reproductions, matching, diagnostics and emulator setup |
+| [Validation](validation/README.md) | Release identities, evidence classes, physical benchmarks, emulator tests and updater results |
+| [Research history](research/README.md) | Design decisions, historical alternatives, addressing and open investigations |
 
-Contribution identifiers HB-01–13, IC-01–13, SK-01–10 and AM-01–11 identify audit subjects, not 47 distinct inventions. Public section references retain these identifiers for maintenance; overlapping subjects share one technical treatment. Findings use a separate stable numbered sequence.
+Contribution identifiers HB-01–13, IC-01–13, SK-01–10 and AM-01–11 identify audit subjects. Some cover the same implementation. Numbered findings use their own stable sequence.

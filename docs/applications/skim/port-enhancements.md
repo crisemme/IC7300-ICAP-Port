@@ -11,8 +11,8 @@
 | SK-07 | DECODE title/output, stock buffer restoration, conditional RTTY marker suppression, scoped TX MEM refusal and optional titles | Shared 7300 platform; native DECODE concept inherited; QEMU 9/9 and launch checks |
 | SK-08 | CW-centered native spectrum, independent cursor and Icom FFT/decimation | Shared platform adaptation; QEMU spectrum 9/9 |
 | SK-09 | Historical source fork with extra modifications | Superseded, not software floating-point baseline; see below |
-| SK-10 | Hardware throughput characterization and SKDIAG | Separate post-freeze diagnostics; physical SKIM results, QEMU-only SKDIAG smoke |
+| SK-10 | Hardware throughput characterization and SKDIAG | SKDIAG followed the initial software freeze; physical SKIM results and QEMU-only SKDIAG smoke |
 
-The earlier prototype added local includes, initial channel selection, network checks/non-positive-result guard, direct pitch/sign adaptation and audio generation resets. Its automatic configured-inversion XOR live CW-R handling and application-side audio epoch reset are absent from software floating-point baseline's single pitch patch. Do not infer automatic CW-R sign correction from task continuity.
+The earlier prototype added local includes, initial channel selection, network checks/non-positive-result guard, direct pitch/sign adaptation and audio generation resets. Its automatic configured-inversion XOR live CW-R handling and application-side audio epoch reset were absent from the initial software build. v1.0 still uses the single pitch patch. Do not infer automatic CW-R sign correction from task continuity.
 
 Detailed shared behavior is specified once in [MODE integration](../../architecture/native-mode-integration.md) and [DECODE integration](../../architecture/native-decode-integration.md). General physical launch is reported; both routes, absolute pitch sweep, decoder scope, refusal and transition cases individually remain without dedicated physical evidence.

@@ -7,4 +7,4 @@ The Homebrew work stands independently of ICAP and SKIM. Jeskko's pinned loader 
 - [Catalog correction](catalog-correction.md): implemented December 10 and retained in software floating-point baseline.
 - [Scoped findings](../findings/README.md) and [verification tooling](../tooling/firmware-verification.md).
 
-The catalog repair is implemented. Cache changes are proposed. Native updater and boot-slot behavior are inherited mechanisms independently exercised by this project.
+v1.0 includes the catalog repair and the [instruction-cache ordering correction](../findings/003-instruction-cache-ordering.md). The project independently exercised the inherited [updater and boot-slot behavior](../validation/native-update-and-rollback.md).

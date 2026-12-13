@@ -1,6 +1,6 @@
 # Third-party notices and acknowledgements
 
-Original engineering contributions documented here are by Cristiano Maranci (IZ0IEN) and the project within the inspected record. Attribution does not assert absolute historical priority, upstream endorsement or direct collaboration. See the [personal acknowledgements](README.md#acknowledgements).
+Original engineering contributions documented here are by Cristiano Maranci (IZ0IEN) and the project within the inspected record. Attribution does not assert absolute historical priority, upstream endorsement or direct collaboration. See the [personal acknowledgements](#acknowledgements).
 
 | Foundation | Exact pinned reference | Applicable notice and contribution |
 | --- | --- | --- |
@@ -12,13 +12,17 @@ Original engineering contributions documented here are by Cristiano Maranci (IZ0
 
 ## Included source candidate
 
-The catalog candidate contains a narrow MIT-licensed delta to two Homebrew files. It retains existing source headers and supplies the full [upstream MIT text](patches/homebrew/catalog-index/UPSTREAM_LICENSE.md) and [NOTICE](patches/homebrew/catalog-index/UPSTREAM_NOTICE.md). The root [MIT license](LICENSE) covers original project material only. The proposed v1.0 archives carry the applicable Homebrew, ICAP SDK, SKIM and project notices.
+The catalog candidate contains a narrow MIT-licensed delta to two Homebrew files. It retains existing source headers and supplies the full [upstream MIT text](patches/homebrew/catalog-index/UPSTREAM_LICENSE.md) and [NOTICE](patches/homebrew/catalog-index/UPSTREAM_NOTICE.md). The root [MIT license](LICENSE) covers original project material only. The published v1.0 developer archive carries the applicable Homebrew, ICAP SDK, SKIM and project notices.
 
 ## Emulator and v1.0 source distribution
 
 Homebrew device models are original upstream MIT work; linked QEMU binaries fall under QEMU's GPL terms. The project claims instrumentation, scenarios and local setup changes, not ownership of the machine/device models. Any later binary distribution must include the corresponding license/source obligations. The present repository contains no QEMU binary.
 
 The developer archive preserves SQ6EMM and EA5JLJ MIT notices, including those for header and inline material. Loader and application binaries link compiler helper routines from libgcc. See the [GCC Runtime Library Exception](https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-14.2.0/COPYING.RUNTIME).
+
+## Acknowledgements
+
+Cristiano thanks Jarkko Vääräniemi for sharing the Homebrew infrastructure, reverse-engineering research, SDK and emulation environment, Dawid for the ICAP ecosystem and custom firmware research, and Pablo Torres for SKIM and its original IC-705 implementation. This project builds on that shared work and contributes its own IC-7300 findings and improvements. These acknowledgements imply no endorsement, affiliation or direct collaboration.
 
 ## Icom proprietary material
 
