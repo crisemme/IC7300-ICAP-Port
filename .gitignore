@@ -10,6 +10,9 @@
 !LICENSE
 !.gitignore
 
+# Optional user configuration
+!/docs/applications/skim/SKIM.CFG
+
 # Documentation images
 !*.png
 !*.jpg

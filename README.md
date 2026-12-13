@@ -22,6 +22,14 @@ Install the experimental firmware and run the SKIM CW decoder on your IC-7300. F
 - [Official v1.0 release](https://github.com/crisemme/IC7300-ICAP-Port/releases/tag/v1.0) · [End-user ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0.zip)
 - [Installation and Operating Instructions (PDF)](IC7300-ICAP-Port-v1.0-User-Manual.pdf) · [Online installation](docs/user/INSTALLATION.md) · [Operating instructions](docs/user/OPERATION.md) · [Troubleshooting](docs/user/TROUBLESHOOTING.md#11-troubleshooting)
 
+### Suggested SKIM.CFG
+
+This is my personal SKIM configuration, fine-tuned on my IC-7300. It works very well for me and should save you some time and experimentation.
+
+[Download SKIM.CFG](docs/applications/skim/SKIM.CFG). With the radio off, back up `homebrew/SKIM/SKIM.CFG` on the SD card, then replace it with the downloaded file using the same name.
+
+Feel free to tweak it to your liking. 73!
+
 ### Developers and researchers — Explore and build
 
 Follow the work from firmware research and memory mapping through native application integration, hardware acceleration and validation. [Technical reading guide](docs/TECHNICAL_READING_GUIDE.md) · [Developer source ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip)
