@@ -2,25 +2,21 @@
 
 This project independently validates **Icom's existing updater and two-slot design**, following jeskko's prior boot/update research. It does not introduce a bootloader or automatic fallback.
 
-Historical QEMU tests used the exact [software floating-point baseline candidate](software-floating-point-baseline.md), stock 1.42, saved flash writes and a fresh process for cold boot. The UI path was MENU → SET → SD Card → Firmware Update, agreement, no backup, select file, hold YES. Input rejection was tested with one byte flipped at DAT offset `0x100000`, without fixing its checksum.
+The v1.0 DAT (SHA-256 `5ea3e60a571fde4a8f0c7be3780411cd411b9433481011935f1ad1183ea10314`) was exercised with the stock SD Card firmware updater in QEMU.
 
-| Case | Initial state / action | Observed QEMU result |
-| --- | --- | --- |
-| A1 | Stock A active; install software floating-point baseline | 37 slot-B blocks plus marker; software floating-point baseline restart/cold boot; updater reachable |
-| A2 | software floating-point baseline B active; native rollback to stock A | Only marker block written; stock restart/cold boot |
-| B1 | Stock B active; install software floating-point baseline | 32 differing slot-A blocks plus marker; software floating-point baseline restart/cold boot; updater reachable |
-| B2 | software floating-point baseline A active; native rollback to stock B | Only marker block written; stock restart/cold boot |
-| C1 | Stock A; corrupted candidate | “Illegal Data.” before any flash write; stock remains |
-| R1/R2 | Edit only marker in disposable A1/B1 result | Cold boot stock; images byte-for-byte identical to A2/B2 respectively |
+| Scenario | Observed QEMU result |
+| --- | --- |
+| Update from stock slot A or B | Opposite slot receives the candidate; cold boot starts the v1.0 loader |
+| Roll back either direction to stock 1.42 | Stock cold-boots; updater remains available |
+| Update from the earlier engineering build, then roll back | v1.0 and stock each cold-boot at their respective steps |
+| Candidate with a corrupted byte | Updater reports “Illegal Data”; no flash writes |
 
-The native updater compares/skips identical blocks. It writes the selection marker even when every stock target data block already matches. The old active slot stayed byte-identical; bootloader blocks were skipped. Reads of loader code, ABI and hook bytes distinguished execution from version strings and stale RAM. Warm restarts retained some RAM residue, so cold restarts were decisive.
+In the tested cases the bootloader region and untargeted payload slot remained intact. The updater can skip identical blocks, and some rollback cases changed only the slot marker. This operation requires a functioning updater. See the [installation guide](../../INSTALL.md) for the UI and the [historical findings](../findings/006-native-updater-rollback.md) for the earlier marker tests.
 
-Selection uses the first 16 bytes at flash offset `0x7f0000`: matching `SX3765 V1.00-003` selects B, otherwise A. Marker-only equivalence is a QEMU result under these fixtures, not a physical recovery procedure. No known automatic fallback or independent boot-menu recovery was established in the inspected boot path.
+The owner successfully updated one physical radio to the candidate. A physical rollback, external recovery and interruption handling remain unverified. Emulator flash does not model actual wear, erase failure or timing.
 
-## Limits and historical decision
+## Historical comparison
 
-QEMU flash is ideal: no wear, erase failure, real timing or power cut; DSP/FPGA links are stubs. The native tests used a tool-built FAT32 image. JTAG/SPI recovery was simulated by editing a flash image; no physical probe, flash read/write or recovery was exercised. The physical radio's marker/block contents were not captured in these results.
+The earlier software floating-point artifact produced the same updater pattern in QEMU. A1 programmed 37 slot-B blocks plus the marker, and B1 programmed 32 slot-A blocks plus the marker. A2 and B2 returned to stock by changing only the marker. In disposable copies of the resulting flash, the R1/R2 marker-only edits produced images byte-identical to native A2/B2. The historical negative control flipped one byte at DAT offset `0x100000` without repairing the checksum, and the updater rejected it before any write.
 
-The post-emulator readiness decision was **NO-GO (narrowed)** because pre-UI failure still lacked an exercised external recovery path. Later owner-authorized installation, cold restart and operation succeeded on one radio. That success does not retroactively close the earlier recovery uncertainty. Physical rollback, external recovery and power-interruption behavior remain NOT TESTED.
-
-Evidence: historical `work/fup-test/{prep,fup,run_case,marker_only,analyze}.py`, case logs A1/A2/B1/B2/C1/R1/R2 and static region comparisons. The public table records their results without distributing vendor flash images. [Finding 006](../findings/006-native-updater-rollback.md).
+The first 16 bytes at flash offset `0x7f0000` select slot B when they match `SX3765 V1.00-003`, and select slot A otherwise. This accounts for the emulator results and records the marker identity for reproducibility. Follow the [standard updater path](../../INSTALL.md) when working with a bootable radio.

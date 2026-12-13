@@ -8,4 +8,4 @@ Only the intended MODE RTTY button is intercepted; other contexts fall through t
 
 For SKIM, CW and CW-R are compatible and CW is the activation target. CW↔CW-R keeps the task alive; leaving that family terminates it, rather than merely pausing EA5JLJ's internal read loop. Persistence does not prove automatic CW-R frequency-sign adjustment.
 
-STATIC VERIFIED in `hb_rtty_key`, `decoder_from_picker`, `decoder_supervise`, `rf_target/rf_set`; QEMU VERIFIED mode cycle **19/19**, Homebrew decoder launch **19/19**, plus recorded manual transitions. General launch is owner reported physically; both launch paths and each refusal/transition case individually lack physical records. [SKIM enhancements](../applications/skim/port-enhancements.md).
+STATIC VERIFIED in `hb_rtty_key`, `decoder_from_picker`, `decoder_supervise`, `rf_target/rf_set`; QEMU VERIFIED mode cycle **20/20**, Homebrew decoder launch **20/20**, plus recorded manual transitions. The owner reported the MODE cycle and repeated Homebrew picker launches on the release build. Individual refusal and transition cases still need physical coverage. [SKIM enhancements](../applications/skim/port-enhancements.md).

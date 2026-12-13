@@ -1,23 +1,9 @@
-# Disclaimer
+# Experimental firmware
 
-IC7300-ICAP-Port is an independent experimental
-development project for amateur radio enthusiasts.
+**You are on your own.**
 
-It is not affiliated with, sponsored by or endorsed
-by Icom Inc.
+IC7300-ICAP-Port is an independent experimental project for amateur radio enthusiasts. Icom does not sponsor or endorse it.
 
-The project is under active development.
+Installing modified firmware can make your IC-7300 unusable, affect its warranty and lead to settings or data loss. Physical recovery after an interrupted or failed write remains unverified. Emulator rollback tests establish only the tested emulator paths. Keep a backup of your card contents, radio settings and the original Icom firmware.
 
-Static analysis, emulation testing and physical
-hardware validation represent distinct levels of
-verification.
-
-Successful emulation does not establish operational
-safety on physical radio hardware.
-
-No production-ready firmware is currently released.
-
-No proprietary Icom firmware images are distributed.
-
-Users are responsible for compliance with applicable
-amateur radio regulations and equipment requirements.
+The project targets receive-side applications on the IC-7300 with firmware 1.42. Users are responsible for complying with applicable amateur radio regulations and equipment requirements. Follow the [installation guide](INSTALL.md) and [Icom update precautions](https://www.icomjapan.com/support/firmware_driver/4102/).

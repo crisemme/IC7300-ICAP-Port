@@ -12,10 +12,10 @@ Evidence labels apply to a stated assertion and scope, not an entire component i
 
 Older documents retain historical labels such as STATICALLY_VERIFIED and PASS; interpret their scope through this table and their original context. A successful boot is not per-feature validation.
 
-- [Physical hardware VFP benchmark](hardware-vfp-benchmark.md): eight-channel comparison and subsequent four-channel campaign.
-- [Initial software floating-point baseline](software-floating-point-baseline.md): authoritative identity and verification.
-- [Emulator regression](emulator-regression.md): initial 120/121 and isolated RTX rerun.
-- [Native update and rollback](native-update-and-rollback.md): both slots, negative control, historical NO-GO.
-- [Validation 001: first physical milestone](001-first-physical-hardware-validation.md): owner-reported install, cold restart, RX, actual TX and real CW.
+- [v1.0 verification and emulator regression](emulator-regression.md)
+- [v1.0 native update and rollback](native-update-and-rollback.md)
+- [Physical hardware VFP benchmarks by build](hardware-vfp-benchmark.md)
+- [Historical software floating-point artifact identities](software-floating-point-baseline.md)
+- [First physical milestone](001-first-physical-hardware-validation.md)
 
-No new firmware builds, QEMU runs or physical tests were performed for this documentation phase. Read-only evidence inspection and isolated source patch application are separate publication checks.
+The v1.0 release record identifies the exact generated DAT and SKIM executable. The owner exercised the prepared combination on one radio. No physical update or recovery test was performed during release preparation.

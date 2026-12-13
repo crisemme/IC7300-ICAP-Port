@@ -1,8 +1,6 @@
 # Developer Guide — Porting IC-705 ICAP applications to the IC-7300
 
-**Workflow preview, first hardware-validated experimental baseline.** This documentation repository cannot independently build applications. The compatibility runtime, downstream loader/SDK, source builder and regression harness are not distributed here. The steps below describe the existing engineering implementation, not currently downloadable project tooling. Publicly available upstream source alone is insufficient.
-
-Prerequisites for a future source release: the pinned [component revisions](../validation/software-floating-point-baseline.md), licensed app source, ARM GCC/binutils (recorded GCC 14.2.1), Python 3, patch, the downstream Homebrew SDK and ABI 6 loader pinned for this baseline, upstream ICAP SDK, and QEMU with jeskko's machine plus project fixtures. SD image staging used mtools. Debian 13 was the FUJIKO host environment, not a proven platform requirement. Exact whole-workspace relocatability and bit-for-bit rebuilds remain unestablished.
+Use the v1.0 developer source archive described in the [release overview](../../README.md#developers-and-researchers--explore-and-build). It contains the ABI 6 loader, Homebrew SDK, compatibility runtime, manifest builder and pinned ICAP header. Install Arm GNU GCC/binutils, Python 3 and GNU patch. The reference build uses GCC 14.2.1 and binutils 2.44.
 
 ## Quickstart
 
@@ -17,23 +15,13 @@ Prerequisites for a future source release: the pinned [component revisions](../v
 9. Stage `<NAME>.BIN` under `homebrew/` on a separate test card/image. Create the manifest's app directory and supply licensed configuration/data files there. SKIM needs upstream SKIM.CFG and SKIMDICT.BIN under `homebrew/SKIM/`.
 10. Exercise startup, STOP/EXIT, restore, file I/O, audio and incompatible-mode transitions in QEMU before considering a separately planned physical test. Use the existing regression scenarios and app-specific checks. QEMU cannot establish hardware cache behavior or throughput.
 
-## Commands supported by the engineering builder
-
-The following assumes separately supplied pinned source trees. Variables designate user-selected locations; they are not paths shipped by this repository.
+## Build from the developer archive
 
 ```sh
-export ICAP_SDK="$H/sdk"
-python3 "$C/build_icap_app.py" "$MANIFEST" --out "$OUT/hello"
+python3 compat/build_icap_app.py compat/apps/hello.json --out build/hello
+python3 compat/build_icap_app.py compat/apps/skim.json --out build/skim
 ```
 
-`H` is the downstream Homebrew tree and `C` is the compatibility runtime tree. The builder accepts one positional manifest and optional `--out`; absent `--out`, output is `build-7300` beside the manifest. Relative source/include/patch-file paths resolve beside the manifest; patch roots must be absolute in the frozen application builder. Existing manifests contain engineering-specific absolute source paths and must be relocated before reuse. The whole-build script also contains fixed workspace assumptions, so no portable all-in-one command is claimed.
-
-The existing regression runner uses `O` as its build-output root:
-
-```sh
-O="$OUT" bash "$C/tests/run_regression.sh"
-```
-
-It depends on the engineering emulator fixtures/layout. This command is a reference for that implementation, not a reproducible procedure using this repository alone. No firmware builds or new emulator/hardware tests were performed for this documentation phase.
+The builder uses the packaged Homebrew SDK by default. Relative source, include and patch paths resolve beside the manifest. Set `ICAP_SDK` to select an alternate SDK for development. Run the existing emulator scenarios where available with a separately prepared QEMU and vendor fixtures.
 
 Continue with [manifest reference](manifest-reference.md), [minimal HELLO example](minimal-application.md), and [SKIM worked example](skim-worked-example.md).

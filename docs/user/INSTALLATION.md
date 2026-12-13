@@ -1,0 +1,200 @@
+# Installation
+
+## 02 Supported equipment
+
+This release supports the Icom **IC-7300** with original Icom firmware **1.42**. The input file is `7300_142.dat`.
+
+**CAUTION — Install the modified firmware only on the IC-7300.** The **IC-7300MK2** is a different model. Other models are outside the supported range.
+
+### 02.1 Check the radio model and version
+
+1. Check that the model on the radio is **IC-7300**.
+2. Open **MENU › SET › Others › Information**.
+3. Touch **Version**.
+4. Check that **Main CPU** shows **1.42**.
+
+If the model or version differs, stop. For a radio with unknown or modified firmware, stop. See the [Icom IC-7300 Full Manual](https://www.icomjapan.com/support/manual/2271/).
+
+## 03 Required software and files
+
+| Item | Requirement |
+| --- | --- |
+| Computer | Use Windows with PowerShell or Linux with a terminal. |
+| Python | Use Python 3.10 or later with its standard library. |
+| Project archive | Use `IC7300-ICAP-Port-v1.0.zip` from [GitHub Releases](https://github.com/crisemme/IC7300-ICAP-Port/releases). |
+| Original firmware | Download and extract `7300_142.dat` from [Icom firmware 1.42](https://www.icomjapan.com/support/firmware_driver/4102/). |
+| SD card | Use an SD card up to 2 GB or an SDHC card up to 32 GB. |
+| Card reader | Use a computer with a compatible SD card reader. |
+
+Python is sufficient. The generator needs no ARM compiler, QEMU, WSL or development environment. The generator runs offline after you obtain the files.
+
+### 03.1 Prepare the files on the computer
+
+1. Extract the complete project archive to a folder on your computer.
+2. Extract `7300_142.dat` from the Icom ZIP file.
+3. Copy `7300_142.dat` to the extracted project folder beside `INSTALL.md`.
+
+The project folder now contains `7300_142.dat` and the `firmware-patcher` folder. If a file is missing, check both archives before you continue.
+
+## 04 Generate the firmware on Windows
+
+1. Open PowerShell in the extracted project folder.
+
+2. Check the Python version. If it is older than 3.10, stop.
+
+   ```powershell
+   py -3 --version
+   ```
+
+3. Calculate the original file checksum.
+
+   ```powershell
+   Get-FileHash .\7300_142.dat -Algorithm SHA256
+   ```
+
+4. Compare the checksum with the value below. If the values differ, stop.
+
+   ```text
+   8cf5324a126f105cd2307c30b191b9dd8183f86b2c8bf229e61bf9a6a8c32f32
+   ```
+
+5. Generate the modified firmware.
+
+   ```powershell
+   py -3 .\firmware-patcher\generate.py 7300_142.dat 7300_999.dat
+   ```
+
+6. Calculate the output file checksum.
+
+   ```powershell
+   Get-FileHash .\7300_999.dat -Algorithm SHA256
+   ```
+
+7. Compare the checksum with the value below. If the values differ, stop.
+
+   ```text
+   5ea3e60a571fde4a8f0c7be3780411cd411b9433481011935f1ad1183ea10314
+   ```
+
+The generator leaves `7300_142.dat` unchanged. The generator reports the checksum of `7300_999.dat`.
+
+If a command fails, stop. See [Section 11](TROUBLESHOOTING.md#11-troubleshooting). Uppercase and lowercase letters in a checksum have the same meaning.
+
+## 05 Generate the firmware on Linux
+
+1. Open a terminal in the extracted project folder.
+
+2. Check the Python version. If it is older than 3.10, stop.
+
+   ```sh
+   python3 --version
+   ```
+
+3. Calculate the original file checksum.
+
+   ```sh
+   sha256sum 7300_142.dat
+   ```
+
+4. Compare the checksum with the value for `7300_142.dat` in [Appendix A](TROUBLESHOOTING.md#appendix-a--file-checksums). If the values differ, stop.
+
+5. Generate the modified firmware.
+
+   ```sh
+   python3 firmware-patcher/generate.py 7300_142.dat 7300_999.dat
+   ```
+
+6. Calculate the output file checksum.
+
+   ```sh
+   sha256sum 7300_999.dat
+   ```
+
+7. Compare the checksum with the value for `7300_999.dat` in [Appendix A](TROUBLESHOOTING.md#appendix-a--file-checksums). If the values differ, stop.
+
+If a command fails, stop. See [Section 11](TROUBLESHOOTING.md#11-troubleshooting).
+
+## 06 Prepare the SD card
+
+**CAUTION — Formatting erases the files on the SD card.** Before you format the card, copy its files to your computer.
+
+### 06.1 Format the card and copy the update file
+
+1. Insert the SD card with the radio off.
+2. Turn on the radio.
+3. Open **MENU › SET › SD Card › Format**.
+4. At **Format OK?**, touch **YES**.
+5. After the **SD CARD** screen returns, turn off the radio.
+6. Move the SD card to the computer.
+7. Copy `7300_999.dat` to the `IC-7300` folder on the SD card.
+8. Check the checksum of the copy against `7300_999.dat` in [Appendix A](TROUBLESHOOTING.md#appendix-a--file-checksums).
+9. Eject the SD card on the computer.
+
+For step 8, use the checksum command from Section 04 or 05 with the path to the file on the card.
+
+If the `IC-7300` folder is missing or the checksum differs, stop. Add the SKIM files after the firmware update.
+
+### 06.2 Check the final file locations
+
+The top level of the card contains `IC-7300` and `homebrew`. Section 07.2 adds `homebrew` after the update.
+
+```text
+SD card root/
+|-- IC-7300/
+|   `-- 7300_999.dat
+`-- homebrew/
+    |-- SKIM.BIN
+    `-- SKIM/
+        |-- SKIM.CFG
+        `-- SKIMDICT.BIN
+```
+
+`7300_999.dat` is the update file. `SKIM.BIN` is the application file. `SKIM.CFG` and `SKIMDICT.BIN` are the application data files.
+
+**NOTE — Use the paths above.** Some comments in `SKIM.CFG` refer to the IC-705 and `SKIM.APP`. This release uses `SKIM.BIN`.
+
+## 07 Install the firmware
+
+**WARNING — Risk of electric shock or fire.** Do not connect AC power to the **DC13.8V** socket. See the [Icom IC-7300 Basic Manual](https://www.icomeurope.com/wp-content/uploads/2023/04/IC-7300_ENG_IM_Basic_9.pdf#page=8).
+
+**CAUTION — Power loss during the update can make the radio inoperative.** Use a stable DC power supply.
+
+During the update, keep the radio on. Keep the power supply connected. Keep the SD card in the radio.
+
+### 07.1 Update the radio
+
+Before you start, complete the checks in Sections 02 and 06. Read the [Icom 1.42 update instructions](https://www.icomjapan.com/support/firmware_driver/4102/).
+
+**CAUTION — The update can reset settings and memories.** Save the backup when the radio asks.
+
+1. Insert the SD card with the radio off.
+2. Turn on the radio.
+3. Open **MENU › SET › SD Card › Firmware Update**.
+4. Scroll to the end of the precautions.
+5. If you accept the precautions, touch **YES**.
+6. At the backup prompt, touch **YES**.
+7. If the backup fails, stop before you select the update file.
+8. In the file list, touch **7300_999**.
+9. Read the final precautions.
+10. To start the update, touch **YES** for one second.
+11. Wait until the radio restarts and shows the frequency screen.
+12. Open **MENU › SET › SD Card**.
+13. Check for **Homebrew Apps**. Scroll if necessary.
+
+The radio shows **Firmware updating has completed.** and restarts automatically. It then shows the frequency screen.
+
+If the update does not complete, see [Section 12](TROUBLESHOOTING.md#12-recovery-limitations). If **Homebrew Apps** is missing, see [Section 11](TROUBLESHOOTING.md#11-troubleshooting).
+
+### 07.2 Copy the SKIM files
+
+After the radio restarts and you find **Homebrew Apps**, do these steps.
+
+1. Turn off the radio.
+2. Move the SD card to the computer.
+3. Copy the project folder `sdcard/homebrew` to the top level of the SD card.
+4. Check the three SKIM file locations against the diagram in Section 06.
+5. Eject the SD card on the computer.
+6. Insert the SD card with the radio off.
+7. Turn on the radio.
+
+The radio reads the application list at startup. To open SKIM, go to [Section 08](OPERATION.md#08-start-skim).

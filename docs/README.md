@@ -1,12 +1,12 @@
 # Documentation
 
-Start with the [project presentation](../README.md) and the [developer porting guide](porting/README.md).
+Start with the [project overview](../README.md), [user manual](user/README.md) or [developer porting guide](porting/README.md).
 
 | Section | Purpose |
 | --- | --- |
 | [Homebrew](homebrew/README.md) | Independent correction, loader audit and standalone engineering |
 | [Architecture](architecture/README.md) | Reusable ICAP runtime and native integration |
-| [Porting](porting/README.md) | Workflow preview, service compatibility and actual manifest schema |
+| [Porting](porting/README.md) | Source build, service compatibility and manifest schema |
 | [Applications](applications/README.md) | SKIM worked port and FUJIKO demonstration |
 | [Findings](findings/README.md) | Stable, scoped defects and experimental observations |
 | [Validation](validation/README.md) | Evidence classes, historical software artifact identities and physical VFP benchmarks and test boundaries |

@@ -1,6 +1,10 @@
 # Physical hardware VFP benchmark
 
-## Eight-channel comparison
+## Release build
+
+The owner reported running the prepared v1.0 DAT and SKIM package at eight channels on 80 m. The recorded session reported 11% load, 23–25 ms longest blocks and zero observed audio loss. The reported UI checks covered normal RTTY return, restoration of the stock DECODE buffer, the SKIM title and repeated picker launches.
+
+## Earlier eight-channel comparison
 
 The owner, Cristiano Maranci (IZ0IEN), supplied results directly from physical IC-7300 test logs using the same default eight-channel SKIM configuration. These observations compare the initial software floating-point implementation with the hardware-accelerated implementation, not emulator timings.
 
@@ -31,7 +35,7 @@ The 25-minute session includes application starts and is not evidence of 25 minu
 
 ## Interpretation and evidence boundaries
 
-**HARDWARE VERIFIED — OWNER REPORTED:** the measurements and successful real over-the-air decoding are supplied by the owner from his radio logs. No new hardware run or independent reproduction was performed for this documentation update. The original logs and accelerated artifact identities are not published here; no accelerated build hash or new regression result is asserted.
+The owner supplied the physical observations. Both campaigns below the release-build section used firmware DAT SHA-256 `ba68895b619ff3fe7591a35bb49bd30dffeb0db26516fe9e9be8ac9bf0c813df`. The eight-channel comparison used the software SKIM SHA-256 `4907468e856b033de05d24348e566755338d0f0e05ffe6ecce7c1229ac3ed05d` and VFP SKIM SHA-256 `b74c53aab1c85e660ca5fcb08f954fe8064f17e97644f79f8d207a273168bb8b`. The four-channel session used that same VFP executable with a different configuration. The release executable contains the same six SKIM application objects and different runtime objects and metadata.
 
 SKIM's reported processing load measures decoder processing wall time against audio duration, including preemption by higher-priority firmware tasks. The approximately tenfold improvement and approximately 90% reduction describe this workload, not universal CPU throughput. The 11–13% load leaves substantial processing headroom in the observed configuration, without guaranteeing capacity for arbitrary additional workloads.
 

@@ -12,4 +12,4 @@ Use the licensed upstream file with the [HELLO manifest](manifest-reference.md) 
 
 HELLO's IC-705-versus-IC-9700 ternary labels `radio_id=0x7300` as IC-9700; adapt that cosmetic model test when porting. Native window live-redraw parity remains limited.
 
-For broader diagnostics, TICK exercises sleep/task identity, WORK scheduling load, XDEC decoder metadata/output, XFIO filesystem operations and XKIO stop during outstanding I/O. These are engineering fixtures, not a claim that arbitrary SDK apps already work. Their sources and the builder await a separate source release.
+For broader diagnostics, TICK exercises sleep/task identity, WORK scheduling load, XDEC decoder metadata/output, XFIO filesystem operations and XKIO stop during outstanding I/O. These are engineering fixtures, not a claim that arbitrary SDK apps already work. Example sources and the builder are included in the proposed developer archive.

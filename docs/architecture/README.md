@@ -12,4 +12,4 @@ The runtime implements SQ6EMM ICAP contracts on Icom IC-7300 1.42 using jeskko H
 - [Native DECODE and spectrum](native-decode-integration.md).
 - [Developer workflow and manifest](../porting/README.md).
 
-These documents describe the first hardware-validated experimental baseline. The compatibility runtime, downstream loader/SDK and application builder sources are not distributed in this repository. Hardware acceleration is described separately with its physical benchmark evidence.
+These documents describe the v1.0 platform. The proposed developer archive includes the matching compatibility runtime, loader/SDK and application builder.

@@ -18,7 +18,7 @@ Frozen runtime `be99496a07555744722bbfa554a2a2fb63ca51f1`, original SQ6EMM `stru
 | `@FREQ` | S: `f=<Hz> rx=main trv=0` | Single main receiver; no transverter claim | STATIC VERIFIED, decoder/file exercise QEMU |
 | `@MYCALL` | S: native MY CALL text | Trimmed/validated stock field | STATIC VERIFIED, file wrappers QEMU scoped |
 | `@MYLOC` | P: empty line | No position source; treat as no valid location | STATIC VERIFIED empty result |
-| `@MODECFG` | P: decoder name, `sub=- pskr=0`, optional pitch, generation | Only decoder starts; parse by key and tolerate unknown fields | Pitch 5/5, launch 19/19 QEMU |
+| `@MODECFG` | P: decoder name, `sub=- pskr=0`, optional pitch, generation | Only decoder starts; parse by key and tolerate unknown fields | Pitch 5/5, launch 20/20 QEMU |
 | `@CLOCK`, `@TX`, `@SPOT`, other virtual names | U: `ICAP_E_NAME` | Probe/fallback; PSKReporter transport unavailable | STATIC VERIFIED rejection |
 | `tx_begin`, `tx_audio_write`, `tx_end` | U: absent slots | No app-generated TX; native radio TX is separate | STATIC VERIFIED table; exhaustive physical interlocks NOT TESTED |
 | `net_status` and network operations through `net_error` | U: absent slots | SDK generally returns NOSYS; `net_error` returns 0, not connectivity | STATIC VERIFIED; no network validation |

@@ -6,6 +6,7 @@
 
 # Documentation
 !*.md
+!/IC7300-ICAP-Port-v1.0-User-Manual.pdf
 !LICENSE
 !.gitignore
 

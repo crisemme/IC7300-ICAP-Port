@@ -1,23 +1,19 @@
 # Emulator regression architecture
 
-Project fixtures build on jeskko's existing machine models, audio stimulus, SDK tests and QMP/GDB helpers. They add scoped lifecycle, RF policy, metadata and decoder scenarios. Frozen `tests/run_regression.sh` records:
+Project fixtures build on jeskko's existing machine models, audio stimulus, SDK tests and QMP/GDB helpers. They add scoped lifecycle, RF policy, metadata and decoder scenarios. The frozen v1.0 engineering regression records the following results for the same firmware and app binaries reconstructed during release preparation.
 
-| Suite | Initial frozen result |
+| Suite | v1.0 checkpoints |
 | --- | --- |
-| MODE cycle | 19/19 |
-| Spectrum | 9/9 |
-| DECODE UI | 9/9 |
-| RTX | 37/38 |
-| Kill during I/O | 9/9 |
-| App metadata | 7/7 |
-| ABI 6 | 5/5 |
-| Synthetic SKIM CW | 1/1 |
-| SKIM live pitch | 5/5 |
-| Homebrew decoder launch | 19/19 |
-| Total | **120/121** |
+| MODE cycle and native DECODE | 20/20 and 9/9 |
+| Scope and live CW pitch | 9/9 and 5/5 |
+| Synthetic CW and Homebrew launcher | 1/1 and 20/20 |
+| RTX lifecycle and kill during outstanding I/O | 38/38 and 9/9 |
+| App metadata and ABI | 7/7 and 5/5 |
+| VFP context isolation | 11/11 |
+| Stock, single and multiple decoder behavior | 5/5, 18/18 and 3/3 |
+| Legacy app and rejected launch | 5/5 |
+| DECODE clear-generation wrap | 11/11 |
 
-The RTX boot probe “stock PCM queue writer moves” read the same value `0x506` twice one second apart. An isolated full RTX rerun passed **38/38**. Sampling aliasing of an eight-slot wrapping index is suspected but unproved; the initial failure is retained, not relabeled a clean 121/121 run.
+Release preparation repeated MODE (20/20), DECODE UI (9/9), forced termination during I/O (9/9), and synthetic CW from the SD files shipped in the end-user archive (1/1). Additional time-bounded VFP and native lifecycle checks confirmed portions of the frozen results. Spectrum sampling varied between stock-only windows in the emulator.
 
-Manual QEMU checks additionally exercised both launch paths, CW activation, CW↔CW-R persistence, live pitch/waterfall movement, FIL1/2/3, departure to USB/LSB, repeated stop/reactivation. Spectrum continuity compares counters within the same stopped measurement window, avoiding older unreliable rate sampling.
-
-Fixtures include TICK, WORK, XDEC, XFIO and XKIO; two tests target SKIM specifically. QEMU verifies the reached control paths, not real cache coherency, SD faults, physical timing or sustained decoder capacity. Tests are not rerun as part of this documentation task.
+The [historical software artifact record](software-floating-point-baseline.md) retains the earlier test context. Emulator coverage addresses the exercised control paths. Real cache and SD timing, physical recovery and radio throughput require hardware evidence.
