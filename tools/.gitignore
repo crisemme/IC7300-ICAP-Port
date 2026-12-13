@@ -1,0 +1,15 @@
+# Exact E2 preparation paths.
+*
+!*/
+!/.gitignore
+!/README.md
+!/E2_PUBLICATION_MANIFEST.md
+!/verification/README.md
+!/verification/verify_loader.py
+!/firmware-analysis/README.md
+!/firmware-analysis/checkpoint5b_verify.py
+!/diagnostics/README.md
+!/diagnostics/skdiag/skdiag.c
+!/diagnostics/skdiag/skdiag.json
+!/diagnostics/xfpu/xfpu.c
+!/diagnostics/xfpu/xfpu.json

@@ -13,6 +13,8 @@ The v1.0 DAT (SHA-256 `5ea3e60a571fde4a8f0c7be3780411cd411b9433481011935f1ad1183
 
 In the tested cases the bootloader region and untargeted payload slot remained intact. The updater can skip identical blocks, and some rollback cases changed only the slot marker. This operation requires a functioning updater. See the [installation guide](../../INSTALL.md) for the UI and the [historical findings](../findings/006-native-updater-rollback.md) for the earlier marker tests.
 
+The native updater controllers remain unpublished. The [standalone loader verifier](../../tools/verification/README.md) checks existing DAT bodies and loader files independently of these QEMU scenarios.
+
 The owner successfully updated one physical radio to the candidate. A physical rollback, external recovery and interruption handling remain unverified. Emulator flash does not model actual wear, erase failure or timing.
 
 ## Historical comparison

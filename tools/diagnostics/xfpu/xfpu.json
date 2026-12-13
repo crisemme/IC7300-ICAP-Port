@@ -1,0 +1,14 @@
+{
+  "name": "XFPU",
+  "title": "XFPU",
+  "directory": "C:\\homebrew\\XFPU",
+  "background": true,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 16384,
+  "fpu": "vfpv3-d16",
+  "sources": ["xfpu.c"],
+  "defines": [],
+  "include": [],
+  "_note": "Test app (ours): FPU context isolation (d0-d15, FPSCR, compiler VFP code) under preemption by stock VFP users. Opt-in fpu build."
+}

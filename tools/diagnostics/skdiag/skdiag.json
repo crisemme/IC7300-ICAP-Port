@@ -1,0 +1,13 @@
+{
+  "name": "SKDIAG",
+  "title": "SKDIAG",
+  "directory": "C:\\homebrew\\SKDIAG",
+  "background": false,
+  "decoder_mode": null,
+  "keep_radio_mode": false,
+  "stack": 16384,
+  "sources": ["skdiag.c", "../../../source/v1.0/skim/src/cwdec.c"],
+  "defines": [],
+  "include": ["../../../source/v1.0/skim/src"],
+  "_note": "Hardware throughput probe for SKIM (ours): SKIM's read loop + the unmodified upstream cwdec.c, MD4 ABI, generic window app (no decoder modes). Not part of icap-beta1-md4."
+}
