@@ -1,5 +1,7 @@
 # Emulator regression architecture
 
+The [frozen harness and reproduction recipe](../../tools/emulator/README.md) identify the source revisions, dependency versions and local fixture requirements. The results below are historical.
+
 Project fixtures build on jeskko's existing machine models, audio stimulus, SDK tests and QMP/GDB helpers. They add scoped lifecycle, RF policy, metadata and decoder scenarios. The frozen v1.0 engineering regression records the following results for the same firmware and app binaries reconstructed during release preparation.
 
 | Suite | v1.0 checkpoints |

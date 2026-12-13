@@ -4,7 +4,7 @@ Jeskko supplied the RZ/A1H machine, all inspected device models, MMIO map, audio
 
 Local setup selected SDL/Ninja options and two-job builds; GUI wrapper changes made the cursor visible. These loose development files were preserved outside the loader releases. The frozen tracked QEMU delta only wires existing upstream machine sources into Kconfig/Meson. All 25 compared device source files match pinned Homebrew. No new machine, SDHI, DMAC or guest mapping is attributed to the project.
 
-After the v1.0 freeze, BL-016 added incremental flash persistence in Homebrew emulator commit `15e16cfb812a2c4a3a148b5ce1ac58afadfeaa1a`. Its separate validation recorded 15/15 qtest checks and byte-identical tested update and rollback outputs against the legacy backend. The frozen v1.0 regression results retain their original emulator provenance. The pinned project build and fixture recipe is still unpublished.
+After the v1.0 freeze, BL-016 added incremental flash persistence in Homebrew emulator commit `15e16cfb812a2c4a3a148b5ce1ac58afadfeaa1a`. Its separate validation recorded 15/15 qtest checks and byte-identical tested update and rollback outputs against the legacy backend. The frozen v1.0 regression results retain their original emulator provenance. The [pinned build and fixture recipe](../../tools/emulator/README.md) describes the source pins, local inputs and replay requirements.
 
 Original contributions are bounded diagnostic controllers and new scenarios: catalog consumers, task scheduling/load, safe stop during I/O, metadata/ABI, decoder mode policy, UI restoration, scope continuity, synthetic SKIM audio/pitch and updater/rollback fixtures. [Regression coverage](../validation/emulator-regression.md).
 
