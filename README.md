@@ -1,6 +1,17 @@
 # IC7300-ICAP-Port
 
-IC7300-ICAP-Port brings the ICAP application framework to the **Icom IC-7300 with firmware 1.42**. It builds receive-side applications from source and runs them on the radio using native audio, SD card storage and display services. **SKIM, a multichannel CW decoder, is the first application validated on physical hardware.**
+IC7300-ICAP-Port brings the ICAP application framework to the **European (EU) Icom IC-7300 with original Icom firmware 1.42**. It builds receive-side applications from source and runs them on the radio using native audio, SD card storage and display services. **SKIM, a multichannel CW decoder, is the first application validated on physical hardware.**
+
+> [!IMPORTANT]
+> **Regional firmware compatibility**
+>
+> IC7300-ICAP-Port v1.0 has been developed and tested exclusively on the European (EU) version of the Icom IC-7300 running original Icom firmware 1.42.
+>
+> Japanese (JA) and other regional variants may use different firmware or hardware configurations and have not been validated.
+>
+> Passing SHA-256 verification confirms the identity and integrity of the firmware file, not compatibility with the physical radio's regional variant.
+>
+> Do not install this firmware on unvalidated regional variants.
 
 ## Get v1.0
 
@@ -9,6 +20,8 @@ IC7300-ICAP-Port brings the ICAP application framework to the **Icom IC-7300 wit
 - [Official v1.0 release](https://github.com/crisemme/IC7300-ICAP-Port/releases/tag/v1.0) · [Checksums](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-SHA256SUMS)
 - [End-user ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0.zip)
 - [Installation guide](docs/user/INSTALLATION.md) · [Printable manual](IC7300-ICAP-Port-v1.0-User-Manual.pdf) · [Troubleshooting](docs/user/TROUBLESHOOTING.md)
+
+The released end-user ZIP and printable manual predate this regional compatibility warning. Follow the warning above and the current [installation guide](docs/user/INSTALLATION.md).
 
 The end-user generator uses Python and the original Icom 1.42 firmware file. Firmware generation was verified on Linux and on Windows with native PowerShell, without an ARM compiler.
 

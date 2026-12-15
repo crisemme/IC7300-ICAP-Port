@@ -1,19 +1,30 @@
 # Installation
 
+> [!IMPORTANT]
+> **Regional firmware compatibility**
+>
+> IC7300-ICAP-Port v1.0 has been developed and tested exclusively on the European (EU) version of the Icom IC-7300 running original Icom firmware 1.42.
+>
+> Japanese (JA) and other regional variants may use different firmware or hardware configurations and have not been validated.
+>
+> Passing SHA-256 verification confirms the identity and integrity of the firmware file, not compatibility with the physical radio's regional variant.
+>
+> Do not install this firmware on unvalidated regional variants.
+
 ## 02 Supported equipment
 
-This release supports the Icom **IC-7300** with original Icom firmware **1.42**. The input file is `7300_142.dat`.
+Validated compatibility is limited to the **European (EU) Icom IC-7300** running original Icom firmware **1.42**. The input file is `7300_142.dat`.
 
 **CAUTION — Install the modified firmware only on the IC-7300.** The **IC-7300MK2** is a different model. Other models are outside the supported range.
 
 ### 02.1 Check the radio model and version
 
-1. Check that the model on the radio is **IC-7300**.
+1. Check that the model on the radio is **IC-7300** and confirm that it is the **European (EU)** version. If the regional variant is unknown or unvalidated, stop.
 2. Open **MENU › SET › Others › Information**.
 3. Touch **Version**.
 4. Check that **Main CPU** shows **1.42**.
 
-If the model or version differs, stop. For a radio with unknown or modified firmware, stop. See the [Icom IC-7300 Full Manual](https://www.icomjapan.com/support/manual/2271/).
+If the model, regional variant or version differs, stop. For a radio with unknown or modified firmware, stop. See the [Icom IC-7300 Full Manual](https://www.icomjapan.com/support/manual/2271/).
 
 ## 03 Required software and files
 

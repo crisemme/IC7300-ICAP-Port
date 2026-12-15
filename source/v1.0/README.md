@@ -2,6 +2,17 @@
 
 This package contains the downstream Homebrew loader and SDK, firmware container tooling, ICAP compatibility runtime, manifest builder and example manifests, the ICAP SDK header and HELLO example, and the pinned EA5JLJ SKIM sources and data. The SKIM manifest applies one patch for live CW pitch and mode configuration.
 
+> [!IMPORTANT]
+> **Regional firmware compatibility**
+>
+> IC7300-ICAP-Port v1.0 has been developed and tested exclusively on the European (EU) version of the Icom IC-7300 running original Icom firmware 1.42.
+>
+> Japanese (JA) and other regional variants may use different firmware or hardware configurations and have not been validated.
+>
+> Passing SHA-256 verification confirms the identity and integrity of the firmware file, not compatibility with the physical radio's regional variant.
+>
+> Do not install this firmware on unvalidated regional variants.
+
 ## Build on Linux
 
 The reference toolchain is Python 3.13.5, Arm GNU GCC 14.2.1 (Debian `15:14.2.rel1-1`), binutils 2.44 (Debian `2.44-3+23+b1`) and GNU patch. Put `arm-none-eabi-gcc`, `arm-none-eabi-nm`, `arm-none-eabi-objcopy` and `arm-none-eabi-objdump` on PATH. The compiler must supply its matching `libgcc`.

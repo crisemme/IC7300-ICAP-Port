@@ -1,6 +1,6 @@
 # IC7300-ICAP-Port v1.0 release identity
 
-The release targets the IC-7300 with original Icom firmware 1.42 and uses Homebrew ABI 6. The public Git tag `v1.0` points to `544a63cdfd57cb38f7c725c3417f38ec47c56486`. The engineering freeze is identified internally as MD5. The developer ZIP contains the selected implementation sources and portable build instructions.
+Validated compatibility is limited to the European (EU) IC-7300 running original Icom firmware 1.42. The release uses Homebrew ABI 6. The public Git tag `v1.0` points to `544a63cdfd57cb38f7c725c3417f38ec47c56486`. The engineering freeze is identified internally as MD5. The developer ZIP contains the selected implementation sources and portable build instructions.
 
 | Source | Revision |
 | --- | --- |

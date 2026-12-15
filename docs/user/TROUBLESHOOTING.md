@@ -1,5 +1,16 @@
 # Troubleshooting and reference
 
+> [!IMPORTANT]
+> **Regional firmware compatibility**
+>
+> IC7300-ICAP-Port v1.0 has been developed and tested exclusively on the European (EU) version of the Icom IC-7300 running original Icom firmware 1.42.
+>
+> Japanese (JA) and other regional variants may use different firmware or hardware configurations and have not been validated.
+>
+> Passing SHA-256 verification confirms the identity and integrity of the firmware file, not compatibility with the physical radio's regional variant.
+>
+> Do not install this firmware on unvalidated regional variants.
+
 ## 11 Troubleshooting
 
 | Symptom | Possible cause | Corrective action |
