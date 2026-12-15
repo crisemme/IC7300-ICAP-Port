@@ -17,4 +17,4 @@
 2. Follow the [installation procedures](docs/user/INSTALLATION.md).
 3. Follow the [SKIM operating procedures](docs/user/OPERATION.md).
 
-The released end-user ZIP and [A4 manual](IC7300-ICAP-Port-v1.0-User-Manual.pdf) predate the regional compatibility warning above. Use the current installation procedures linked here. See [troubleshooting and checksums](docs/user/TROUBLESHOOTING.md) if a check fails.
+The [A4 manual](IC7300-ICAP-Port-v1.0-User-Manual.pdf) includes the same regional compatibility warning and installation procedures. See [troubleshooting and checksums](docs/user/TROUBLESHOOTING.md) if a check fails.

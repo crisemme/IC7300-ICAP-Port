@@ -19,7 +19,7 @@
 
 [Download the A4 manual (PDF)](../../IC7300-ICAP-Port-v1.0-User-Manual.pdf)
 
-The released end-user ZIP and PDF predate the regional compatibility warning above. Follow this warning and the current [installation procedures](INSTALLATION.md).
+The PDF includes the same regional compatibility warning. Follow this warning and the [installation procedures](INSTALLATION.md).
 
 ### Contents
 

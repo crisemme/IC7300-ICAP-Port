@@ -10,7 +10,7 @@ Validated compatibility is limited to the European (EU) IC-7300 running original
 | SQ6EMM ICAP SDK | `a955722109900952f11ebec508f15b1052498057` |
 | EA5JLJ SKIM | `e30b97bd76c8ac150d632b672700e6f430c4514f` plus the documented pitch adapter |
 
-[Git tag](https://github.com/crisemme/IC7300-ICAP-Port/tree/v1.0) · [Browsable v1.0 source](../../source/v1.0/SOURCE_TREE.md) · [Developer source ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip) · [Published archive checksums](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-SHA256SUMS)
+[Git tag](https://github.com/crisemme/IC7300-ICAP-Port/tree/v1.0) · [Browsable v1.0 source](../../source/v1.0/SOURCE_TREE.md) · [Developer source ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source-EU-docs.zip) · [Published archive checksums](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-EU-docs-SHA256SUMS)
 
 | Artifact | SHA-256 |
 | --- | --- |

@@ -17,11 +17,11 @@ IC7300-ICAP-Port brings the ICAP application framework to the **European (EU) Ic
 
 **Experimental firmware. An update failure can make the radio inoperative. Physical recovery remains unverified.** Read the [safety information](docs/user/README.md#01-safety-information) before installing.
 
-- [Official v1.0 release](https://github.com/crisemme/IC7300-ICAP-Port/releases/tag/v1.0) · [Checksums](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-SHA256SUMS)
-- [End-user ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0.zip)
+- [Official v1.0 release](https://github.com/crisemme/IC7300-ICAP-Port/releases/tag/v1.0) · [Checksums](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-EU-docs-SHA256SUMS)
+- [End-user ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-EU-docs.zip)
 - [Installation guide](docs/user/INSTALLATION.md) · [Printable manual](IC7300-ICAP-Port-v1.0-User-Manual.pdf) · [Troubleshooting](docs/user/TROUBLESHOOTING.md)
 
-The released end-user ZIP and printable manual predate this regional compatibility warning. Follow the warning above and the current [installation guide](docs/user/INSTALLATION.md).
+The `EU-docs` assets clarify regional compatibility in the v1.0 documentation. Firmware and executable components are unchanged.
 
 The end-user generator uses Python and the original Icom 1.42 firmware file. Firmware generation was verified on Linux and on Windows with native PowerShell, without an ARM compiler.
 
@@ -52,7 +52,7 @@ Reported decoder load fell roughly tenfold for this workload. [Build identities,
 ## Choose your path
 
 - **[Install and operate](docs/user/README.md)** — prepare the radio, start SKIM and adjust its settings.
-- **[Build and port applications](docs/porting/README.md)** — start with HELLO using the [v1.0 developer source ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source.zip), then port a source app.
+- **[Build and port applications](docs/porting/README.md)** — start with HELLO using the [v1.0 developer source ZIP](https://github.com/crisemme/IC7300-ICAP-Port/releases/download/v1.0/IC7300-ICAP-Port-v1.0-source-EU-docs.zip), then port a source app.
 - **[Research the firmware](docs/TECHNICAL_READING_GUIDE.md)** — explore [semantic matching](docs/tooling/firmware-semantic-matching.md), [runtime integration](docs/architecture/README.md), [emulator development](docs/tooling/qemu-test-infrastructure.md) and [hardware findings](docs/validation/README.md).
 
 <a id="acknowledgements"></a>
