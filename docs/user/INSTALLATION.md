@@ -37,7 +37,7 @@ If the model, regional variant or version differs, stop. For a radio with unknow
 | SD card | Use an SD card up to 2 GB or an SDHC card up to 32 GB. |
 | Card reader | Use a computer with a compatible SD card reader. |
 
-Python is sufficient. The generator needs no ARM compiler, QEMU, WSL or development environment. The generator runs offline after you obtain the files.
+The generator uses only the Python standard library. No pip, virtualenv, compilers, QEMU, WSL or other tools are needed. The generator runs offline after you obtain the files.
 
 ### 03.1 Prepare the files on the computer
 
@@ -49,13 +49,31 @@ The project folder now contains `7300_142.dat` and the `firmware-patcher` folder
 
 ## 04 Generate the firmware on Windows
 
-1. Open PowerShell in the extracted project folder.
+1. In File Explorer, open the extracted project folder containing `7300_142.dat` and `firmware-patcher`. Click the address bar, type `powershell` and press **Enter**. PowerShell opens in that folder.
 
-2. Check the Python version. If it is older than 3.10, stop.
+2. Check the Python version. Python **3.10 or later** is required.
+
+   ```powershell
+   python --version
+   ```
+
+   If `python` does not work, try this alternative:
 
    ```powershell
    py -3 --version
    ```
+
+   Some Windows installations support `python` even when `py -3` fails. Use the command that reports Python 3.10 or later.
+
+   If Python is not installed, install it with WinGet:
+
+   ```powershell
+   winget install -e --id Python.Python.3.12
+   ```
+
+   Alternatively, download a Windows installer for Python 3.10 or later from [python.org](https://www.python.org/downloads/windows/). In the traditional installer, select **Add Python to PATH** before starting the installation.
+
+   After installation, close PowerShell and open it again in the project folder as described in step 1. Repeat the version check. If the version is older than 3.10, install a newer Python version and check again before continuing.
 
 3. Calculate the original file checksum.
 
@@ -72,8 +90,16 @@ The project folder now contains `7300_142.dat` and the `firmware-patcher` folder
 5. Generate the modified firmware.
 
    ```powershell
+   python .\firmware-patcher\generate.py 7300_142.dat 7300_999.dat
+   ```
+
+   If you used `py -3` for the version check, use this alternative:
+
+   ```powershell
    py -3 .\firmware-patcher\generate.py 7300_142.dat 7300_999.dat
    ```
+
+   Run only one of these generation commands. You do not need to run both.
 
 6. Calculate the output file checksum.
 
@@ -93,13 +119,30 @@ If a command fails, stop. See [Section 11](TROUBLESHOOTING.md#11-troubleshooting
 
 ## 05 Generate the firmware on Linux
 
-1. Open a terminal in the extracted project folder.
+1. Open a terminal and use `cd` to go to the extracted project folder. For example:
 
-2. Check the Python version. If it is older than 3.10, stop.
+   ```sh
+   cd "$HOME/Downloads/IC7300-ICAP-Port"
+   ```
+
+   Replace the example path with the actual location of the folder containing `7300_142.dat` and `firmware-patcher`. Keep the quotes if the path contains spaces.
+
+2. Check the Python version. Python **3.10 or later** is required.
 
    ```sh
    python3 --version
    ```
+
+   If Python is not installed, use the command for your Linux distribution:
+
+   | Distribution | Installation command |
+   | --- | --- |
+   | Debian / Ubuntu / Linux Mint | `sudo apt install python3` |
+   | Fedora | `sudo dnf install python3` |
+   | Arch Linux | `sudo pacman -S python` |
+   | openSUSE | `sudo zypper install python3` |
+
+   After installation, run `python3 --version` again. Older distributions may provide a version below 3.10. If so, stop and obtain Python 3.10 or later before continuing.
 
 3. Calculate the original file checksum.
 
@@ -114,6 +157,8 @@ If a command fails, stop. See [Section 11](TROUBLESHOOTING.md#11-troubleshooting
    ```sh
    python3 firmware-patcher/generate.py 7300_142.dat 7300_999.dat
    ```
+
+   Run the generator as your normal user. Do not use `sudo` for this command.
 
 6. Calculate the output file checksum.
 
